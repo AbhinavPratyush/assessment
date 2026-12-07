@@ -1,0 +1,26 @@
+spring:
+  mail:
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+server:
+  ssl:
+    enabled: ${SSL_ENABLED:false}
+  servlet:
+    session:
+      cookie:
+        secure: true
+
+app:
+  require-https: true
+
+logging:
+  level:
+    root: WARN
+    com.assessment.platform: INFO
+
