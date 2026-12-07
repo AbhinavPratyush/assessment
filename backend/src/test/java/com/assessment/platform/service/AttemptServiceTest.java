@@ -59,6 +59,7 @@ class AttemptServiceTest {
         when(def.getId()).thenReturn(1L);
         when(def.getCode()).thenReturn("PTI-DRAFT-2");
         when(def.getModuleType()).thenReturn("QUESTIONNAIRE");
+        when(def.isActive()).thenReturn(true);
 
         List<Question> questions = new ArrayList<>();
         for (int i = 1; i <= 120; i++) {
@@ -81,7 +82,6 @@ class AttemptServiceTest {
 
         when(studentRepository.findActiveById(5L)).thenReturn(Optional.of(student));
         when(testDefinitionRepository.findByCode("PTI-DRAFT-2")).thenReturn(Optional.of(def));
-        when(testDefinitionRepository.findByActiveTrueOrderByIdAsc()).thenReturn(List.of(def));
         when(testAttemptRepository.findByStudentIdOrderByStartedAtDesc(5L)).thenReturn(List.of());
         when(testAttemptRepository.countSubmittedBetween(eq(5L), any(), any())).thenReturn(0L);
         when(questionRepository.findActiveWithOptionsByTestDefinitionId(1L)).thenReturn(questions);
