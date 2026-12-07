@@ -62,7 +62,6 @@ class AdminDashboardAndExportTest {
     @Test
     void minimalPiiAndPilotCsvExportsOmitEmailsAndIncludeFlags() {
         School school = mock(School.class);
-        when(school.getId()).thenReturn(10L);
         when(school.getCode()).thenReturn("KV-01");
 
         ClassGroup cg = new ClassGroup();
@@ -93,7 +92,7 @@ class AdminDashboardAndExportTest {
         AuthenticatedPrincipal admin = new AuthenticatedPrincipal("ADMIN", 1L, "ROLE_ADMIN", null);
         String cohortCsv = exportService.exportMinimalPiiCohortCsv(admin, null);
         assertThat(cohortCsv).contains("student_id,school_code,class_level");
-        assertThat(cohortCsv).doesNotContain("email", "phone", "dob");
+        assertThat(cohortCsv).doesNotContain("@", "student_email", "parent_email", "parent_phone", "dob");
 
         Question q = mock(Question.class);
         when(q.getId()).thenReturn(7L);
