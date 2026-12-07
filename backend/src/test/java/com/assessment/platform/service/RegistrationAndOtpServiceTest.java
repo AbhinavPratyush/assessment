@@ -18,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -101,10 +102,18 @@ class RegistrationAndOtpServiceTest {
         cg.setCode("STREAM_CHOICE");
         when(schoolRepository.findFirstByNameIgnoreCaseAndCityIgnoreCase("New Town School", "Lucknow"))
                 .thenReturn(Optional.empty());
-        when(schoolRepository.save(any(School.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(schoolRepository.save(any(School.class))).thenAnswer(inv -> {
+            School s = inv.getArgument(0);
+            ReflectionTestUtils.setField(s, "id", 1L);
+            return s;
+        });
         when(classGroupRepository.findByCode("STREAM_CHOICE")).thenReturn(Optional.of(cg));
         when(studentRepository.findActiveByEmail("aarav@example.com")).thenReturn(Optional.empty());
-        when(studentRepository.save(any(Student.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(studentRepository.save(any(Student.class))).thenAnswer(inv -> {
+            Student st = inv.getArgument(0);
+            ReflectionTestUtils.setField(st, "id", 10L);
+            return st;
+        });
 
         RegistrationResponse res = registrationService.register(
                 validRequest(9, null, null, "New Town School"),
@@ -118,17 +127,19 @@ class RegistrationAndOtpServiceTest {
         verify(consentRepository).save(consentCaptor.capture());
         assertThat(consentCaptor.getValue().getIp()).isEqualTo("10.0.0.5");
         assertThat(consentCaptor.getValue().getTextVersion()).isEqualTo("DPDP-2026-v1-DRAFT");
-        verify(emailService).sendOtpEmail(eq("aarav@example.com"), anyString(), eq("HI"));
+        verify(emailService).sendOtpEmail(eq("aarav@example.com"), anyString(), eq("EN"));
     }
 
     @Test
     void verifiesOtpIssuesTokensAndLocksAfterMaxAttempts() {
         School school = new School();
         school.setName("KV Sample");
+        ReflectionTestUtils.setField(school, "id", 1L);
         ClassGroup cg = new ClassGroup();
         cg.setCode("STREAM_CHOICE");
 
         Student student = new Student();
+        ReflectionTestUtils.setField(student, "id", 10L);
         student.setFullName("Aarav Kumar");
         student.setClassLevel(9);
         student.setSection("B");
