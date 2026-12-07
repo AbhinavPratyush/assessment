@@ -1,0 +1,210 @@
+{
+  "code": "PTI-DRAFT-2",
+  "name": {
+    "en": "Personality Preferences Questionnaire (DRAFT)",
+    "hi": "व्यक्तित्व प्राथमिकता प्रश्नावली (मसौदा)"
+  },
+  "status": "DRAFT - original wording, must be reviewed by a psychologist and validated in the pilot before use",
+  "instructions": {
+    "en": "For each pair, pick the statement that describes you better MOST of the time. There are no right or wrong answers. Answer how you really are, not how you wish to be.",
+    "hi": "हर जोड़ी में से वह कथन चुनिए जो आपको ज़्यादातर समय बेहतर बताता है। कोई उत्तर सही या ग़लत नहीं है। वैसे उत्तर दीजिए जैसे आप वास्तव में हैं, वैसे नहीं जैसा आप बनना चाहते हैं।"
+  },
+  "dimensions": {
+    "EI": {
+      "poles": [
+        "E",
+        "I"
+      ],
+      "labels": {
+        "E": {
+          "en": "Outward (Extraversion)",
+          "hi": "बाहरी (बहिर्मुखता)"
+        },
+        "I": {
+          "en": "Inward (Introversion)",
+          "hi": "आंतरिक (अंतर्मुखता)"
+        }
+      }
+    },
+    "SN": {
+      "poles": [
+        "S",
+        "N"
+      ],
+      "labels": {
+        "S": {
+          "en": "Practical (Sensing)",
+          "hi": "व्यावहारिक (संवेदन)"
+        },
+        "N": {
+          "en": "Imaginative (Intuition)",
+          "hi": "कल्पनाशील (अंतर्ज्ञान)"
+        }
+      }
+    },
+    "TF": {
+      "poles": [
+        "T",
+        "F"
+      ],
+      "labels": {
+        "T": {
+          "en": "Logic-led (Thinking)",
+          "hi": "तर्क-आधारित (चिंतन)"
+        },
+        "F": {
+          "en": "People-led (Feeling)",
+          "hi": "भावना-आधारित (संवेदना)"
+        }
+      }
+    },
+    "JP": {
+      "poles": [
+        "J",
+        "P"
+      ],
+      "labels": {
+        "J": {
+          "en": "Planned (Judging)",
+          "hi": "योजनाबद्ध (निर्णय)"
+        },
+        "P": {
+          "en": "Flexible (Perceiving)",
+          "hi": "लचीला (अवबोध)"
+        }
+      }
+    }
+  },
+  "scoring": {
+    "method": "Forced choice. Each answer adds 1 vote to the pole of the chosen statement. Per dimension: strength% = votes for the winning pole / 30 * 100.",
+    "tie_rule": "15-15 split: report the dimension as BALANCED; for the 4-letter code use the configurable default pole (I, N, F, P) and mark it as borderline.",
+    "bands": "Winning pole share: 50-56% balanced, 57-69% slight preference, 70-84% clear preference, 85% and above strong preference. Confirm cut-offs with the psychologist after the pilot."
+  },
+  "items": [
+    {"id": 1, "dim": "EI", "A": {"pole": "E", "en": "I feel energised after spending time with a group of friends.", "hi": "दोस्तों के समूह के साथ समय बिताकर मुझे ऊर्जा मिलती है।"}, "B": {"pole": "I", "en": "I feel energised after some quiet time on my own.", "hi": "कुछ समय अकेले शांति से बिताकर मुझे ऊर्जा मिलती है।"}},
+    {"id": 2, "dim": "SN", "A": {"pole": "S", "en": "I trust facts and what I can see for myself.", "hi": "मैं तथ्यों और अपनी आँखों देखी बातों पर भरोसा करता/करती हूँ।"}, "B": {"pole": "N", "en": "I trust my hunches and the bigger picture.", "hi": "मैं अपने अंतर्मन के संकेतों और बड़ी तस्वीर पर भरोसा करता/करती हूँ।"}},
+    {"id": 3, "dim": "TF", "A": {"pole": "T", "en": "In a disagreement, I decide by what is logical and fair.", "hi": "असहमति होने पर मैं वही तय करता/करती हूँ जो तर्कसंगत और न्यायपूर्ण हो।"}, "B": {"pole": "F", "en": "In a disagreement, I decide by how people will feel.", "hi": "असहमति होने पर मैं यह देखकर तय करता/करती हूँ कि लोगों को कैसा लगेगा।"}},
+    {"id": 4, "dim": "JP", "A": {"pole": "J", "en": "I like to make a plan or timetable and stick to it.", "hi": "मुझे योजना या समय-सारणी बनाकर उस पर चलना पसंद है।"}, "B": {"pole": "P", "en": "I like to keep my day flexible.", "hi": "मुझे अपना दिन लचीला रखना पसंद है।"}},
+    {"id": 5, "dim": "EI", "A": {"pole": "E", "en": "I like to think aloud and talk ideas through.", "hi": "मुझे बोलते-बोलते सोचना और विचारों पर चर्चा करना अच्छा लगता है।"}, "B": {"pole": "I", "en": "I like to think quietly before I speak.", "hi": "मुझे बोलने से पहले चुपचाप सोचना अच्छा लगता है।"}},
+    {"id": 6, "dim": "SN", "A": {"pole": "S", "en": "I prefer clear, step-by-step instructions.", "hi": "मुझे साफ़, चरण-दर-चरण निर्देश पसंद हैं।"}, "B": {"pole": "N", "en": "I prefer a general goal and finding my own way to it.", "hi": "मुझे एक सामान्य लक्ष्य मिलना और अपना रास्ता खुद खोजना पसंद है।"}},
+    {"id": 7, "dim": "TF", "A": {"pole": "T", "en": "I would rather be honest, even if it stings.", "hi": "मैं सच कह देना पसंद करता/करती हूँ, भले ही वह चुभे।"}, "B": {"pole": "F", "en": "I would rather be gentle, even if I soften the truth a little.", "hi": "मैं नरमी से बात करना पसंद करता/करती हूँ, भले ही सच को थोड़ा हल्का करना पड़े।"}},
+    {"id": 8, "dim": "JP", "A": {"pole": "J", "en": "I usually finish my homework early.", "hi": "मैं आमतौर पर अपना गृहकार्य जल्दी पूरा कर लेता/लेती हूँ।"}, "B": {"pole": "P", "en": "I usually work best close to the deadline.", "hi": "मैं आमतौर पर समय-सीमा के क़रीब सबसे अच्छा काम करता/करती हूँ।"}},
+    {"id": 9, "dim": "EI", "A": {"pole": "E", "en": "In a new class, I quickly start chatting with many people.", "hi": "नई कक्षा में मैं जल्दी ही कई लोगों से बात करने लगता/लगती हूँ।"}, "B": {"pole": "I", "en": "In a new class, I first get to know one or two people.", "hi": "नई कक्षा में मैं पहले एक-दो लोगों को जानना पसंद करता/करती हूँ।"}},
+    {"id": 10, "dim": "SN", "A": {"pole": "S", "en": "I enjoy practical topics I can use right away.", "hi": "मुझे ऐसे व्यावहारिक विषय पसंद हैं जिनका तुरंत उपयोग हो सके।"}, "B": {"pole": "N", "en": "I enjoy ideas and theories even if they are not useful yet.", "hi": "मुझे विचार और सिद्धांत पसंद हैं, भले ही उनका अभी उपयोग न हो।"}},
+    {"id": 11, "dim": "TF", "A": {"pole": "T", "en": "A good decision is one that makes sense on paper.", "hi": "अच्छा निर्णय वह है जो तर्क से सही बैठे।"}, "B": {"pole": "F", "en": "A good decision is one that feels right for everyone involved.", "hi": "अच्छा निर्णय वह है जो इसमें शामिल सभी के लिए सही लगे।"}},
+    {"id": 12, "dim": "JP", "A": {"pole": "J", "en": "My desk and bag are usually organised.", "hi": "मेरी मेज़ और बैग आमतौर पर व्यवस्थित रहते हैं।"}, "B": {"pole": "P", "en": "My things are a bit scattered, but I know where they are.", "hi": "मेरा सामान थोड़ा बिखरा रहता है, पर मुझे पता होता है कि क्या कहाँ है।"}},
+    {"id": 13, "dim": "EI", "A": {"pole": "E", "en": "I prefer to study with friends.", "hi": "मुझे दोस्तों के साथ पढ़ना पसंद है।"}, "B": {"pole": "I", "en": "I prefer to study alone.", "hi": "मुझे अकेले पढ़ना पसंद है।"}},
+    {"id": 14, "dim": "SN", "A": {"pole": "S", "en": "I notice small details, like a change in a room.", "hi": "मैं छोटी-छोटी बातों पर ध्यान देता/देती हूँ, जैसे कमरे में हुआ कोई बदलाव।"}, "B": {"pole": "N", "en": "I notice patterns and connections between things.", "hi": "मैं चीज़ों के बीच के पैटर्न और संबंध देख लेता/लेती हूँ।"}},
+    {"id": 15, "dim": "TF", "A": {"pole": "T", "en": "When a friend is upset, I try to suggest a solution.", "hi": "दोस्त के परेशान होने पर मैं कोई हल सुझाने की कोशिश करता/करती हूँ।"}, "B": {"pole": "F", "en": "When a friend is upset, I first listen and share the feeling.", "hi": "दोस्त के परेशान होने पर मैं पहले उसकी बात सुनता/सुनती हूँ और उसकी भावना को समझता/समझती हूँ।"}},
+    {"id": 16, "dim": "JP", "A": {"pole": "J", "en": "I like to decide quickly and move on.", "hi": "मुझे जल्दी निर्णय लेकर आगे बढ़ना पसंद है।"}, "B": {"pole": "P", "en": "I like to keep my options open for a while.", "hi": "मुझे कुछ समय तक विकल्प खुले रखना पसंद है।"}},
+    {"id": 17, "dim": "EI", "A": {"pole": "E", "en": "I happily share my views in class discussions.", "hi": "कक्षा की चर्चा में मैं खुशी से अपनी बात रखता/रखती हूँ।"}, "B": {"pole": "I", "en": "I speak in class mainly when I am sure of my answer.", "hi": "कक्षा में मैं तभी बोलता/बोलती हूँ जब मुझे अपने उत्तर पर पूरा भरोसा हो।"}},
+    {"id": 18, "dim": "SN", "A": {"pole": "S", "en": "I like to do things the tried and tested way.", "hi": "मुझे आज़माए हुए तरीक़े से काम करना पसंद है।"}, "B": {"pole": "N", "en": "I like to try new ways, even if they might not work.", "hi": "मुझे नए तरीक़े आज़माना पसंद है, भले ही वे काम न करें।"}},
+    {"id": 19, "dim": "TF", "A": {"pole": "T", "en": "I like to weigh the pros and cons of a choice.", "hi": "मुझे किसी चुनाव के फ़ायदे-नुक़सान को तौलना पसंद है।"}, "B": {"pole": "F", "en": "I like to think about what matters most to me and to others.", "hi": "मुझे यह सोचना पसंद है कि मेरे और दूसरों के लिए सबसे ज़रूरी क्या है।"}},
+    {"id": 20, "dim": "JP", "A": {"pole": "J", "en": "Sudden changes in my schedule make me uncomfortable.", "hi": "अपने कार्यक्रम में अचानक बदलाव से मुझे असहजता होती है।"}, "B": {"pole": "P", "en": "Sudden changes make things more interesting.", "hi": "अचानक बदलाव से चीज़ें और रोचक हो जाती हैं।"}},
+    {"id": 21, "dim": "EI", "A": {"pole": "E", "en": "A free weekend is best spent going out and meeting people.", "hi": "खाली सप्ताहांत बाहर जाकर लोगों से मिलने में बिताना मुझे सबसे अच्छा लगता है।"}, "B": {"pole": "I", "en": "A free weekend is best spent at home with my hobbies.", "hi": "खाली सप्ताहांत घर पर अपने शौक पूरे करते हुए बिताना मुझे सबसे अच्छा लगता है।"}},
+    {"id": 22, "dim": "SN", "A": {"pole": "S", "en": "When I tell a story, I stick to what actually happened.", "hi": "कहानी सुनाते समय मैं वही बताता/बताती हूँ जो वास्तव में हुआ।"}, "B": {"pole": "N", "en": "When I tell a story, I add imagination and meaning.", "hi": "कहानी सुनाते समय मैं कल्पना और अर्थ भी जोड़ देता/देती हूँ।"}},
+    {"id": 23, "dim": "TF", "A": {"pole": "T", "en": "I am comfortable debating, even with friends.", "hi": "मुझे दोस्तों से भी बहस करने में सहजता होती है।"}, "B": {"pole": "F", "en": "I avoid arguments to keep the peace.", "hi": "मैं माहौल शांत रखने के लिए बहस से बचता/बचती हूँ।"}},
+    {"id": 24, "dim": "JP", "A": {"pole": "J", "en": "I make to-do lists and tick things off.", "hi": "मैं काम की सूची बनाता/बनाती हूँ और पूरे हुए काम पर निशान लगाता/लगाती हूँ।"}, "B": {"pole": "P", "en": "I rarely make lists; I go with the flow.", "hi": "मैं सूची कम ही बनाता/बनाती हूँ; जैसा होता है वैसे चलता/चलती हूँ।"}},
+    {"id": 25, "dim": "EI", "A": {"pole": "E", "en": "People would say it is easy to tell what I am feeling.", "hi": "लोग कहेंगे कि मेरे मन की बात समझना आसान है।"}, "B": {"pole": "I", "en": "People would say I keep my feelings to myself.", "hi": "लोग कहेंगे कि मैं अपनी भावनाएँ अपने तक ही रखता/रखती हूँ।"}},
+    {"id": 26, "dim": "SN", "A": {"pole": "S", "en": "I learn best by doing and by seeing examples.", "hi": "मैं करके देखने और उदाहरणों से सबसे अच्छा सीखता/सीखती हूँ।"}, "B": {"pole": "N", "en": "I learn best by understanding the main idea first.", "hi": "मैं पहले मुख्य विचार समझकर सबसे अच्छा सीखता/सीखती हूँ।"}},
+    {"id": 27, "dim": "TF", "A": {"pole": "T", "en": "Rules should apply equally to everyone.", "hi": "नियम सब पर समान रूप से लागू होने चाहिए।"}, "B": {"pole": "F", "en": "Rules should bend when someone is in a special situation.", "hi": "किसी की विशेष परिस्थिति हो तो नियमों में थोड़ी ढील दी जानी चाहिए।"}},
+    {"id": 28, "dim": "JP", "A": {"pole": "J", "en": "Before starting, I want to know exactly what is expected.", "hi": "शुरू करने से पहले मैं जानना चाहता/चाहती हूँ कि ठीक-ठीक क्या अपेक्षित है।"}, "B": {"pole": "P", "en": "I start first and figure things out as I go.", "hi": "मैं पहले शुरू कर देता/देती हूँ और करते-करते समझता/समझती हूँ।"}},
+    {"id": 29, "dim": "EI", "A": {"pole": "E", "en": "At events I enjoy being in the middle of the activity.", "hi": "कार्यक्रमों में मुझे गतिविधियों के बीच रहना अच्छा लगता है।"}, "B": {"pole": "I", "en": "At events I enjoy watching from the side.", "hi": "कार्यक्रमों में मुझे थोड़ा किनारे से देखना अच्छा लगता है।"}},
+    {"id": 30, "dim": "SN", "A": {"pole": "S", "en": "My attention stays on what is happening now.", "hi": "मेरा ध्यान अभी जो हो रहा है उस पर रहता है।"}, "B": {"pole": "N", "en": "I often think about what could happen in the future.", "hi": "मैं अक्सर सोचता/सोचती हूँ कि आगे क्या-क्या हो सकता है।"}},
+    {"id": 31, "dim": "TF", "A": {"pole": "T", "en": "I am more impressed by a person's skill.", "hi": "मैं किसी व्यक्ति की योग्यता से अधिक प्रभावित होता/होती हूँ।"}, "B": {"pole": "F", "en": "I am more impressed by a person's kindness.", "hi": "मैं किसी व्यक्ति की दयालुता से अधिक प्रभावित होता/होती हूँ।"}},
+    {"id": 32, "dim": "JP", "A": {"pole": "J", "en": "Unfinished tasks bother me until they are done.", "hi": "अधूरे काम पूरे होने तक मुझे बेचैन रखते हैं।"}, "B": {"pole": "P", "en": "I am fine with several things being in progress at once.", "hi": "कई काम एक साथ अधूरे हों तो भी मुझे दिक़्क़त नहीं होती।"}},
+    {"id": 33, "dim": "EI", "A": {"pole": "E", "en": "When I am bored, I call or message someone.", "hi": "ऊब होने पर मैं किसी को फ़ोन या संदेश करता/करती हूँ।"}, "B": {"pole": "I", "en": "When I am bored, I read, draw, or get lost in my thoughts.", "hi": "ऊब होने पर मैं पढ़ता/पढ़ती हूँ, चित्र बनाता/बनाती हूँ या अपने विचारों में खो जाता/जाती हूँ।"}},
+    {"id": 34, "dim": "SN", "A": {"pole": "S", "en": "I am drawn to realistic, down-to-earth people.", "hi": "मुझे व्यावहारिक और ज़मीन से जुड़े लोग पसंद आते हैं।"}, "B": {"pole": "N", "en": "I am drawn to imaginative, original people.", "hi": "मुझे कल्पनाशील और अलग सोच वाले लोग पसंद आते हैं।"}},
+    {"id": 35, "dim": "TF", "A": {"pole": "T", "en": "I want direct, honest feedback on my work.", "hi": "मुझे अपने काम पर सीधी और स्पष्ट प्रतिक्रिया चाहिए।"}, "B": {"pole": "F", "en": "I want feedback that comes with encouragement.", "hi": "मुझे प्रोत्साहन के साथ दी गई प्रतिक्रिया चाहिए।"}},
+    {"id": 36, "dim": "JP", "A": {"pole": "J", "en": "For a trip, I plan routes and bookings in advance.", "hi": "यात्रा के लिए मैं रास्ते और बुकिंग पहले से तय करता/करती हूँ।"}, "B": {"pole": "P", "en": "For a trip, I decide things on the spot.", "hi": "यात्रा में मैं बातें मौक़े पर ही तय करता/करती हूँ।"}},
+    {"id": 37, "dim": "EI", "A": {"pole": "E", "en": "A long group project with many people gives me energy.", "hi": "कई लोगों के साथ लंबा समूह-प्रोजेक्ट करना मुझे उत्साह देता है।"}, "B": {"pole": "I", "en": "Long stretches of focused solo work give me energy.", "hi": "लंबे समय तक अकेले एकाग्र होकर काम करना मुझे उत्साह देता है।"}},
+    {"id": 38, "dim": "SN", "A": {"pole": "S", "en": "I prefer questions that have one clear answer.", "hi": "मुझे ऐसे प्रश्न पसंद हैं जिनका एक साफ़ उत्तर हो।"}, "B": {"pole": "N", "en": "I prefer open questions with many possible answers.", "hi": "मुझे ऐसे खुले प्रश्न पसंद हैं जिनके कई संभव उत्तर हों।"}},
+    {"id": 39, "dim": "TF", "A": {"pole": "T", "en": "Others would describe me as cool-headed.", "hi": "लोग मुझे शांत दिमाग़ वाला बताएँगे।"}, "B": {"pole": "F", "en": "Others would describe me as caring.", "hi": "लोग मुझे परवाह करने वाला बताएँगे।"}},
+    {"id": 40, "dim": "JP", "A": {"pole": "J", "en": "Before exams, I follow a revision schedule.", "hi": "परीक्षा से पहले मैं दोहराने का एक कार्यक्रम बनाकर चलता/चलती हूँ।"}, "B": {"pole": "P", "en": "Before exams, I study in bursts when I feel like it.", "hi": "परीक्षा से पहले मैं जब मन करे तब तेज़ी से पढ़ाई करता/करती हूँ।"}},
+    {"id": 41, "dim": "EI", "A": {"pole": "E", "en": "I find it easy to start a conversation with someone I have not met.", "hi": "अनजान व्यक्ति से बातचीत शुरू करना मेरे लिए आसान है।"}, "B": {"pole": "I", "en": "I wait for others to start a conversation with me.", "hi": "मैं इंतज़ार करता/करती हूँ कि दूसरे मुझसे बातचीत शुरू करें।"}},
+    {"id": 42, "dim": "SN", "A": {"pole": "S", "en": "I like to work with real objects and hands-on materials.", "hi": "मुझे असली वस्तुओं और हाथ से काम करने वाली चीज़ों के साथ काम करना पसंद है।"}, "B": {"pole": "N", "en": "I like to work with concepts and possibilities.", "hi": "मुझे अवधारणाओं और संभावनाओं के साथ काम करना पसंद है।"}},
+    {"id": 43, "dim": "TF", "A": {"pole": "T", "en": "When choosing a team, I pick the most capable people.", "hi": "टीम चुनते समय मैं सबसे सक्षम लोगों को चुनता/चुनती हूँ।"}, "B": {"pole": "F", "en": "When choosing a team, I pick people who will get along well.", "hi": "टीम चुनते समय मैं ऐसे लोगों को चुनता/चुनती हूँ जिनके बीच अच्छा तालमेल रहे।"}},
+    {"id": 44, "dim": "JP", "A": {"pole": "J", "en": "I like my day to follow a pattern.", "hi": "मुझे अपना दिन एक तय ढर्रे पर चलना पसंद है।"}, "B": {"pole": "P", "en": "I like each day to be different.", "hi": "मुझे हर दिन अलग होना पसंद है।"}},
+    {"id": 45, "dim": "EI", "A": {"pole": "E", "en": "I enjoy being around lots of noise and activity.", "hi": "मुझे शोर और हलचल के बीच रहना अच्छा लगता है।"}, "B": {"pole": "I", "en": "I prefer calm and quiet surroundings.", "hi": "मुझे शांत और खामोश माहौल पसंद है।"}},
+    {"id": 46, "dim": "SN", "A": {"pole": "S", "en": "I remember facts and numbers well.", "hi": "मुझे तथ्य और संख्याएँ अच्छी तरह याद रहते हैं।"}, "B": {"pole": "N", "en": "I remember impressions and the overall meaning well.", "hi": "मुझे अनुभूतियाँ और कुल मिलाकर क्या अर्थ था, यह अच्छी तरह याद रहता है।"}},
+    {"id": 47, "dim": "TF", "A": {"pole": "T", "en": "I find it easy to stay calm when others are emotional.", "hi": "जब दूसरे भावुक हों तब भी मेरे लिए शांत रहना आसान होता है।"}, "B": {"pole": "F", "en": "I easily feel what others are feeling.", "hi": "दूसरे जो महसूस कर रहे हों, उसे मैं आसानी से महसूस कर लेता/लेती हूँ।"}},
+    {"id": 48, "dim": "JP", "A": {"pole": "J", "en": "I pack my bag the night before.", "hi": "मैं अपना बैग रात को ही तैयार कर लेता/लेती हूँ।"}, "B": {"pole": "P", "en": "I pack my bag quickly in the morning.", "hi": "मैं सुबह जल्दी-जल्दी बैग तैयार करता/करती हूँ।"}},
+    {"id": 49, "dim": "EI", "A": {"pole": "E", "en": "I have many friends and acquaintances.", "hi": "मेरे कई दोस्त और जान-पहचान वाले हैं।"}, "B": {"pole": "I", "en": "I have a few very close friends.", "hi": "मेरे कुछ ही बहुत क़रीबी दोस्त हैं।"}},
+    {"id": 50, "dim": "SN", "A": {"pole": "S", "en": "I describe things exactly as they are.", "hi": "मैं चीज़ों को ठीक वैसा ही बताता/बताती हूँ जैसी वे हैं।"}, "B": {"pole": "N", "en": "I describe things using comparisons and images.", "hi": "मैं चीज़ों को तुलना और उपमाओं के सहारे बताता/बताती हूँ।"}},
+    {"id": 51, "dim": "TF", "A": {"pole": "T", "en": "I question things that do not add up.", "hi": "जो बातें तर्क से मेल नहीं खातीं, मैं उन पर सवाल उठाता/उठाती हूँ।"}, "B": {"pole": "F", "en": "I give people the benefit of the doubt.", "hi": "मैं लोगों को संदेह का लाभ दे देता/देती हूँ।"}},
+    {"id": 52, "dim": "JP", "A": {"pole": "J", "en": "I like to finish one task before starting another.", "hi": "मुझे एक काम पूरा करके ही दूसरा शुरू करना पसंद है।"}, "B": {"pole": "P", "en": "I like to switch between tasks as I feel like it.", "hi": "मुझे मन के अनुसार एक काम से दूसरे पर जाना पसंद है।"}},
+    {"id": 53, "dim": "EI", "A": {"pole": "E", "en": "I like to be involved in many activities at once.", "hi": "मुझे एक साथ कई गतिविधियों में शामिल रहना पसंद है।"}, "B": {"pole": "I", "en": "I prefer to focus deeply on a few activities.", "hi": "मुझे कुछ ही गतिविधियों पर गहराई से ध्यान देना पसंद है।"}},
+    {"id": 54, "dim": "SN", "A": {"pole": "S", "en": "I want proof before I believe something.", "hi": "किसी बात को मानने से पहले मुझे प्रमाण चाहिए।"}, "B": {"pole": "N", "en": "I am willing to believe in an idea before there is proof.", "hi": "प्रमाण मिलने से पहले भी मैं किसी विचार पर भरोसा कर लेता/लेती हूँ।"}},
+    {"id": 55, "dim": "TF", "A": {"pole": "T", "en": "A fair punishment should match the rule that was broken.", "hi": "उचित दंड वही है जो तोड़े गए नियम के अनुरूप हो।"}, "B": {"pole": "F", "en": "A fair punishment should consider why the person did it.", "hi": "उचित दंड वह है जिसमें यह भी देखा जाए कि व्यक्ति ने ऐसा क्यों किया।"}},
+    {"id": 56, "dim": "JP", "A": {"pole": "J", "en": "I like to know the schedule for the whole week.", "hi": "मुझे पूरे सप्ताह का कार्यक्रम पहले से पता होना पसंद है।"}, "B": {"pole": "P", "en": "I like to see how the week unfolds.", "hi": "मुझे देखना पसंद है कि सप्ताह कैसे आगे बढ़ता है।"}},
+    {"id": 57, "dim": "EI", "A": {"pole": "E", "en": "I volunteer quickly to present or perform.", "hi": "प्रस्तुति या प्रदर्शन के लिए मैं तुरंत आगे आ जाता/जाती हूँ।"}, "B": {"pole": "I", "en": "I would rather prepare behind the scenes.", "hi": "मैं पर्दे के पीछे रहकर तैयारी करना पसंद करता/करती हूँ।"}},
+    {"id": 58, "dim": "SN", "A": {"pole": "S", "en": "I like routines that work well.", "hi": "मुझे ऐसी दिनचर्या पसंद है जो अच्छी तरह चले।"}, "B": {"pole": "N", "en": "I get bored with routines and want variety.", "hi": "दिनचर्या से मैं ऊब जाता/जाती हूँ और बदलाव चाहता/चाहती हूँ।"}},
+    {"id": 59, "dim": "TF", "A": {"pole": "T", "en": "I am more interested in finding out what is true.", "hi": "मुझे यह जानने में ज़्यादा दिलचस्पी है कि सच क्या है।"}, "B": {"pole": "F", "en": "I am more interested in what is best for everyone's wellbeing.", "hi": "मुझे इसमें ज़्यादा दिलचस्पी है कि सबकी भलाई के लिए क्या सबसे अच्छा है।"}},
+    {"id": 60, "dim": "JP", "A": {"pole": "J", "en": "Deadlines help me stay on track.", "hi": "समय-सीमाएँ मुझे सही राह पर रखती हैं।"}, "B": {"pole": "P", "en": "Deadlines feel like pressure; I prefer open time.", "hi": "समय-सीमाएँ मुझे दबाव जैसी लगती हैं; मुझे खुला समय पसंद है।"}},
+    {"id": 61, "dim": "EI", "A": {"pole": "E", "en": "After a long school day, I want to meet friends.", "hi": "स्कूल के लंबे दिन के बाद मैं दोस्तों से मिलना चाहता/चाहती हूँ।"}, "B": {"pole": "I", "en": "After a long school day, I want some time alone.", "hi": "स्कूल के लंबे दिन के बाद मैं कुछ समय अकेले रहना चाहता/चाहती हूँ।"}},
+    {"id": 62, "dim": "SN", "A": {"pole": "S", "en": "I prefer lessons with clear examples.", "hi": "मुझे साफ़ उदाहरणों वाले पाठ पसंद हैं।"}, "B": {"pole": "N", "en": "I prefer lessons that explain the big ideas and why they matter.", "hi": "मुझे ऐसे पाठ पसंद हैं जो बड़े विचार और उनका महत्व समझाएँ।"}},
+    {"id": 63, "dim": "TF", "A": {"pole": "T", "en": "I would rather be seen as capable than as warm.", "hi": "मैं स्नेही दिखने की बजाय सक्षम दिखना पसंद करता/करती हूँ।"}, "B": {"pole": "F", "en": "I would rather be seen as warm than as capable.", "hi": "मैं सक्षम दिखने की बजाय स्नेही दिखना पसंद करता/करती हूँ।"}},
+    {"id": 64, "dim": "JP", "A": {"pole": "J", "en": "I like things to be settled and decided.", "hi": "मुझे बातें तय और निपटी हुई पसंद हैं।"}, "B": {"pole": "P", "en": "I like things to stay open to change.", "hi": "मुझे बातें बदलाव के लिए खुली पसंद हैं।"}},
+    {"id": 65, "dim": "EI", "A": {"pole": "E", "en": "I share news about my day with others right away.", "hi": "अपने दिन की बातें मैं तुरंत दूसरों को बता देता/देती हूँ।"}, "B": {"pole": "I", "en": "I keep my news to myself until someone asks.", "hi": "जब तक कोई पूछे नहीं, मैं अपनी बातें अपने तक रखता/रखती हूँ।"}},
+    {"id": 66, "dim": "SN", "A": {"pole": "S", "en": "I focus on what is useful.", "hi": "मेरा ध्यान इस पर रहता है कि क्या उपयोगी है।"}, "B": {"pole": "N", "en": "I focus on what is interesting.", "hi": "मेरा ध्यान इस पर रहता है कि क्या दिलचस्प है।"}},
+    {"id": 67, "dim": "TF", "A": {"pole": "T", "en": "When I disagree, I say so plainly.", "hi": "असहमत होने पर मैं साफ़-साफ़ कह देता/देती हूँ।"}, "B": {"pole": "F", "en": "When I disagree, I try to say it in a way that does not hurt.", "hi": "असहमत होने पर मैं इस तरह कहने की कोशिश करता/करती हूँ कि किसी को चोट न पहुँचे।"}},
+    {"id": 68, "dim": "JP", "A": {"pole": "J", "en": "I put things back in their place right away.", "hi": "मैं चीज़ें इस्तेमाल के बाद तुरंत उनकी जगह पर रख देता/देती हूँ।"}, "B": {"pole": "P", "en": "I put things down where I am and find them later.", "hi": "मैं चीज़ें जहाँ हूँ वहीं रख देता/देती हूँ और बाद में ढूँढ लेता/लेती हूँ।"}},
+    {"id": 69, "dim": "EI", "A": {"pole": "E", "en": "I make better decisions after talking with others.", "hi": "दूसरों से बात करने के बाद मैं बेहतर निर्णय ले पाता/पाती हूँ।"}, "B": {"pole": "I", "en": "I make better decisions after thinking alone.", "hi": "अकेले सोचने के बाद मैं बेहतर निर्णय ले पाता/पाती हूँ।"}},
+    {"id": 70, "dim": "SN", "A": {"pole": "S", "en": "When I build something, I follow the instructions closely.", "hi": "कुछ बनाते समय मैं निर्देशों का ध्यान से पालन करता/करती हूँ।"}, "B": {"pole": "N", "en": "When I build something, I experiment and change the design.", "hi": "कुछ बनाते समय मैं प्रयोग करता/करती हूँ और डिज़ाइन बदलता/बदलती हूँ।"}},
+    {"id": 71, "dim": "TF", "A": {"pole": "T", "en": "I solve group problems by finding the logical cause.", "hi": "समूह की समस्याओं को मैं उनके तार्किक कारण खोजकर सुलझाता/सुलझाती हूँ।"}, "B": {"pole": "F", "en": "I solve group problems by talking to each person.", "hi": "समूह की समस्याओं को मैं हर व्यक्ति से बात करके सुलझाता/सुलझाती हूँ।"}},
+    {"id": 72, "dim": "JP", "A": {"pole": "J", "en": "I get uneasy if I have not planned for tomorrow.", "hi": "कल की योजना न बनी हो तो मुझे बेचैनी होती है।"}, "B": {"pole": "P", "en": "I am relaxed even if tomorrow is not planned.", "hi": "कल की कोई योजना न हो तब भी मैं निश्चिंत रहता/रहती हूँ।"}},
+    {"id": 73, "dim": "EI", "A": {"pole": "E", "en": "I feel restless if I stay at home too long.", "hi": "ज़्यादा देर घर पर रहूँ तो मुझे बेचैनी होने लगती है।"}, "B": {"pole": "I", "en": "I could happily stay at home for days.", "hi": "मैं कई दिन ख़ुशी से घर पर रह सकता/सकती हूँ।"}},
+    {"id": 74, "dim": "SN", "A": {"pole": "S", "en": "I trust people who are practical and sensible.", "hi": "मैं व्यावहारिक और समझदार लोगों पर भरोसा करता/करती हूँ।"}, "B": {"pole": "N", "en": "I trust people who have vision and big plans.", "hi": "मैं दूरदृष्टि और बड़ी योजनाओं वाले लोगों पर भरोसा करता/करती हूँ।"}},
+    {"id": 75, "dim": "TF", "A": {"pole": "T", "en": "Being right matters more to me than keeping everyone happy.", "hi": "सही होना मेरे लिए सबको ख़ुश रखने से ज़्यादा ज़रूरी है।"}, "B": {"pole": "F", "en": "Keeping everyone happy matters more to me than being right.", "hi": "सबको ख़ुश रखना मेरे लिए सही होने से ज़्यादा ज़रूरी है।"}},
+    {"id": 76, "dim": "JP", "A": {"pole": "J", "en": "I prefer to make firm commitments.", "hi": "मुझे पक्के वादे करना पसंद है।"}, "B": {"pole": "P", "en": "I prefer to keep my commitments flexible.", "hi": "मुझे अपने वादों में लचीलापन रखना पसंद है।"}},
+    {"id": 77, "dim": "EI", "A": {"pole": "E", "en": "I enjoy big parties and gatherings.", "hi": "मुझे बड़ी पार्टियाँ और जमावड़े पसंद हैं।"}, "B": {"pole": "I", "en": "I enjoy small get-togethers.", "hi": "मुझे छोटी मुलाक़ातें पसंद हैं।"}},
+    {"id": 78, "dim": "SN", "A": {"pole": "S", "en": "I notice what people are wearing and what is in a room.", "hi": "मैं देखता/देखती हूँ कि लोगों ने क्या पहना है और कमरे में क्या-क्या है।"}, "B": {"pole": "N", "en": "I notice the mood and atmosphere of a place.", "hi": "मैं किसी जगह का माहौल और मिज़ाज महसूस कर लेता/लेती हूँ।"}},
+    {"id": 79, "dim": "TF", "A": {"pole": "T", "en": "I admire people who think clearly under pressure.", "hi": "मैं उन लोगों की सराहना करता/करती हूँ जो दबाव में भी साफ़ सोचते हैं।"}, "B": {"pole": "F", "en": "I admire people who support others under pressure.", "hi": "मैं उन लोगों की सराहना करता/करती हूँ जो दबाव में दूसरों का साथ देते हैं।"}},
+    {"id": 80, "dim": "JP", "A": {"pole": "J", "en": "I start an assignment as soon as it is given.", "hi": "काम मिलते ही मैं उसे शुरू कर देता/देती हूँ।"}, "B": {"pole": "P", "en": "I start an assignment when the idea comes to me.", "hi": "जब मन में विचार आता है तब मैं काम शुरू करता/करती हूँ।"}},
+    {"id": 81, "dim": "EI", "A": {"pole": "E", "en": "In a group, I often speak first.", "hi": "समूह में मैं अक्सर पहले बोलता/बोलती हूँ।"}, "B": {"pole": "I", "en": "In a group, I often listen first.", "hi": "समूह में मैं अक्सर पहले सुनता/सुनती हूँ।"}},
+    {"id": 82, "dim": "SN", "A": {"pole": "S", "en": "Daydreaming feels like a waste of time to me.", "hi": "दिवास्वप्न देखना मुझे समय की बर्बादी लगता है।"}, "B": {"pole": "N", "en": "Daydreaming is where many of my best ideas come from.", "hi": "मेरे कई अच्छे विचार दिवास्वप्न से ही आते हैं।"}},
+    {"id": 83, "dim": "TF", "A": {"pole": "T", "en": "I quickly notice the flaws in an argument.", "hi": "मैं किसी तर्क की कमज़ोरियाँ जल्दी पहचान लेता/लेती हूँ।"}, "B": {"pole": "F", "en": "I quickly notice when someone feels left out.", "hi": "मैं जल्दी भाँप लेता/लेती हूँ कि कोई अलग-थलग महसूस कर रहा है।"}},
+    {"id": 84, "dim": "JP", "A": {"pole": "J", "en": "When shopping, I buy what is on my list.", "hi": "ख़रीदारी में मैं अपनी सूची की चीज़ें ही ख़रीदता/ख़रीदती हूँ।"}, "B": {"pole": "P", "en": "When shopping, I buy whatever catches my eye.", "hi": "ख़रीदारी में मैं जो चीज़ नज़र को भा जाए, वह ले लेता/लेती हूँ।"}},
+    {"id": 85, "dim": "EI", "A": {"pole": "E", "en": "Team sports and group games are my favourites.", "hi": "टीम के खेल और समूह के खेल मुझे सबसे ज़्यादा पसंद हैं।"}, "B": {"pole": "I", "en": "Solo activities like reading, drawing or running are my favourites.", "hi": "अकेले की गतिविधियाँ, जैसे पढ़ना, चित्र बनाना या दौड़ना, मुझे सबसे ज़्यादा पसंद हैं।"}},
+    {"id": 86, "dim": "SN", "A": {"pole": "S", "en": "I prefer to master one method well.", "hi": "मैं एक तरीक़े में अच्छी महारत हासिल करना पसंद करता/करती हूँ।"}, "B": {"pole": "N", "en": "I prefer to learn many different methods.", "hi": "मैं कई अलग-अलग तरीक़े सीखना पसंद करता/करती हूँ।"}},
+    {"id": 87, "dim": "TF", "A": {"pole": "T", "en": "In a group project, I focus on getting the task done well.", "hi": "समूह-प्रोजेक्ट में मेरा ध्यान काम को अच्छी तरह पूरा करने पर रहता है।"}, "B": {"pole": "F", "en": "In a group project, I focus on everyone feeling included.", "hi": "समूह-प्रोजेक्ट में मेरा ध्यान इस पर रहता है कि हर कोई शामिल महसूस करे।"}},
+    {"id": 88, "dim": "JP", "A": {"pole": "J", "en": "I like clear rules for a game or activity.", "hi": "मुझे किसी खेल या गतिविधि के नियम साफ़ पसंद हैं।"}, "B": {"pole": "P", "en": "I like to adjust the rules as we play.", "hi": "मुझे खेलते-खेलते नियम बदलना पसंद है।"}},
+    {"id": 89, "dim": "EI", "A": {"pole": "E", "en": "I get my energy from what is happening around me.", "hi": "मुझे ऊर्जा अपने आसपास हो रही चीज़ों से मिलती है।"}, "B": {"pole": "I", "en": "I get my energy from my own thoughts and imagination.", "hi": "मुझे ऊर्जा अपने विचारों और कल्पना से मिलती है।"}},
+    {"id": 90, "dim": "SN", "A": {"pole": "S", "en": "I like stories based on real events.", "hi": "मुझे सच्ची घटनाओं पर आधारित कहानियाँ पसंद हैं।"}, "B": {"pole": "N", "en": "I like fantasy and science fiction stories.", "hi": "मुझे कल्पना और विज्ञान-कथा वाली कहानियाँ पसंद हैं।"}},
+    {"id": 91, "dim": "TF", "A": {"pole": "T", "en": "I choose my words to be accurate.", "hi": "मैं शब्द इस तरह चुनता/चुनती हूँ कि वे सटीक हों।"}, "B": {"pole": "F", "en": "I choose my words to be comforting.", "hi": "मैं शब्द इस तरह चुनता/चुनती हूँ कि वे तसल्ली दें।"}},
+    {"id": 92, "dim": "JP", "A": {"pole": "J", "en": "I like to arrive early.", "hi": "मुझे समय से पहले पहुँचना पसंद है।"}, "B": {"pole": "P", "en": "I often arrive just in time.", "hi": "मैं अक्सर ठीक समय पर पहुँचता/पहुँचती हूँ।"}},
+    {"id": 93, "dim": "EI", "A": {"pole": "E", "en": "I am comfortable being the centre of attention.", "hi": "सबके ध्यान का केंद्र बनने में मुझे सहजता होती है।"}, "B": {"pole": "I", "en": "I feel uneasy when everyone is looking at me.", "hi": "जब सब मुझे देख रहे हों तो मुझे बेचैनी होती है।"}},
+    {"id": 94, "dim": "SN", "A": {"pole": "S", "en": "I like to know exactly how something works, part by part.", "hi": "मैं जानना चाहता/चाहती हूँ कि कोई चीज़ भाग-दर-भाग ठीक कैसे काम करती है।"}, "B": {"pole": "N", "en": "I like to understand what something could become.", "hi": "मैं समझना चाहता/चाहती हूँ कि कोई चीज़ आगे क्या बन सकती है।"}},
+    {"id": 95, "dim": "TF", "A": {"pole": "T", "en": "Feelings should not change a fair decision.", "hi": "भावनाओं से किसी न्यायपूर्ण निर्णय पर असर नहीं पड़ना चाहिए।"}, "B": {"pole": "F", "en": "Feelings are an important part of a fair decision.", "hi": "भावनाएँ किसी न्यायपूर्ण निर्णय का महत्वपूर्ण हिस्सा हैं।"}},
+    {"id": 96, "dim": "JP", "A": {"pole": "J", "en": "My notes are neat and in order.", "hi": "मेरी कॉपी के नोट्स साफ़ और क्रम में होते हैं।"}, "B": {"pole": "P", "en": "My notes are messy but make sense to me.", "hi": "मेरे नोट्स बिखरे होते हैं, पर मुझे समझ आते हैं।"}},
+    {"id": 97, "dim": "EI", "A": {"pole": "E", "en": "I would rather call a friend than send a text.", "hi": "मैं संदेश लिखने की बजाय दोस्त को फ़ोन करना पसंद करता/करती हूँ।"}, "B": {"pole": "I", "en": "I would rather send a text than make a call.", "hi": "मैं फ़ोन करने की बजाय संदेश लिखना पसंद करता/करती हूँ।"}},
+    {"id": 98, "dim": "SN", "A": {"pole": "S", "en": "I answer exactly what is asked.", "hi": "जो पूछा जाए, मैं ठीक वही उत्तर देता/देती हूँ।"}, "B": {"pole": "N", "en": "I often think of related ideas beyond the question.", "hi": "प्रश्न से आगे की जुड़ी हुई बातें भी मेरे मन में आ जाती हैं।"}},
+    {"id": 99, "dim": "TF", "A": {"pole": "T", "en": "I enjoy puzzles and strategy games.", "hi": "मुझे पहेलियाँ और रणनीति वाले खेल पसंद हैं।"}, "B": {"pole": "F", "en": "I enjoy games where people cooperate and share.", "hi": "मुझे ऐसे खेल पसंद हैं जिनमें लोग मिलकर सहयोग करें।"}},
+    {"id": 100, "dim": "JP", "A": {"pole": "J", "en": "I like to settle a decision and stop thinking about it.", "hi": "मुझे निर्णय पक्का करके उसके बारे में सोचना बंद कर देना पसंद है।"}, "B": {"pole": "P", "en": "I like to reconsider a decision if new information comes.", "hi": "नई जानकारी मिले तो मुझे निर्णय पर दोबारा विचार करना पसंद है।"}},
+    {"id": 101, "dim": "EI", "A": {"pole": "E", "en": "I make friends quickly on trips or camps.", "hi": "यात्राओं या शिविरों में मैं जल्दी दोस्त बना लेता/लेती हूँ।"}, "B": {"pole": "I", "en": "It takes me time to feel comfortable with new people.", "hi": "नए लोगों के साथ सहज होने में मुझे समय लगता है।"}},
+    {"id": 102, "dim": "SN", "A": {"pole": "S", "en": "I would rather improve something that already exists.", "hi": "मैं पहले से मौजूद चीज़ को बेहतर बनाना पसंद करता/करती हूँ।"}, "B": {"pole": "N", "en": "I would rather invent something completely new.", "hi": "मैं बिल्कुल नई चीज़ का आविष्कार करना पसंद करता/करती हूँ।"}},
+    {"id": 103, "dim": "TF", "A": {"pole": "T", "en": "I can say no to someone without feeling guilty.", "hi": "मैं किसी को बिना अपराध-बोध के मना कर सकता/सकती हूँ।"}, "B": {"pole": "F", "en": "I find it hard to say no when someone needs me.", "hi": "जब किसी को मेरी ज़रूरत हो तो मना करना मेरे लिए कठिन होता है।"}},
+    {"id": 104, "dim": "JP", "A": {"pole": "J", "en": "I feel good when my work is ticked off the list.", "hi": "काम पर निशान लगते देखकर मुझे अच्छा लगता है।"}, "B": {"pole": "P", "en": "I feel good when I have the freedom to explore.", "hi": "खोजबीन की आज़ादी मिलने पर मुझे अच्छा लगता है।"}},
+    {"id": 105, "dim": "EI", "A": {"pole": "E", "en": "When I do not understand something, I ask out loud.", "hi": "कुछ समझ न आने पर मैं ज़ोर से सवाल पूछ लेता/लेती हूँ।"}, "B": {"pole": "I", "en": "When I do not understand something, I first try to figure it out myself.", "hi": "कुछ समझ न आने पर मैं पहले खुद समझने की कोशिश करता/करती हूँ।"}},
+    {"id": 106, "dim": "SN", "A": {"pole": "S", "en": "I judge an idea by whether it can be done today.", "hi": "मैं किसी विचार को इस आधार पर परखता/परखती हूँ कि वह आज किया जा सकता है या नहीं।"}, "B": {"pole": "N", "en": "I judge an idea by how original it is.", "hi": "मैं किसी विचार को इस आधार पर परखता/परखती हूँ कि वह कितना मौलिक है।"}},
+    {"id": 107, "dim": "TF", "A": {"pole": "T", "en": "When someone makes a mistake, I point out how to fix it.", "hi": "जब कोई ग़लती करता है तो मैं बताता/बताती हूँ कि उसे कैसे ठीक किया जाए।"}, "B": {"pole": "F", "en": "When someone makes a mistake, I first reassure them it is okay.", "hi": "जब कोई ग़लती करता है तो मैं पहले उसे भरोसा दिलाता/दिलाती हूँ कि कोई बात नहीं।"}},
+    {"id": 108, "dim": "JP", "A": {"pole": "J", "en": "I would rather work steadily a little every day.", "hi": "मैं हर दिन लगातार थोड़ा-थोड़ा काम करना पसंद करता/करती हूँ।"}, "B": {"pole": "P", "en": "I would rather work in bursts of energy.", "hi": "मैं ऊर्जा के उफान में एक साथ काम करना पसंद करता/करती हूँ।"}},
+    {"id": 109, "dim": "EI", "A": {"pole": "E", "en": "Lunch breaks are best spent chatting with many classmates.", "hi": "भोजनावकाश कई सहपाठियों से बातें करते हुए बिताना मुझे अच्छा लगता है।"}, "B": {"pole": "I", "en": "Lunch breaks are best spent with one friend or by myself.", "hi": "भोजनावकाश एक दोस्त के साथ या अकेले बिताना मुझे अच्छा लगता है।"}},
+    {"id": 110, "dim": "SN", "A": {"pole": "S", "en": "I enjoy collecting and organising facts.", "hi": "मुझे तथ्य इकट्ठा करना और उन्हें क्रम से रखना अच्छा लगता है।"}, "B": {"pole": "N", "en": "I enjoy connecting facts into a new theory.", "hi": "मुझे तथ्यों को जोड़कर कोई नया सिद्धांत बनाना अच्छा लगता है।"}},
+    {"id": 111, "dim": "TF", "A": {"pole": "T", "en": "I like to compare options using a list of points.", "hi": "मुझे विकल्पों की तुलना बिंदुओं की सूची बनाकर करना पसंद है।"}, "B": {"pole": "F", "en": "I like to choose the option that feels most meaningful.", "hi": "मुझे वह विकल्प चुनना पसंद है जो सबसे अर्थपूर्ण लगे।"}},
+    {"id": 112, "dim": "JP", "A": {"pole": "J", "en": "I stick to my plan even if something more fun comes up.", "hi": "कुछ और मज़ेदार आ जाए तब भी मैं अपनी योजना पर टिका/टिकी रहता/रहती हूँ।"}, "B": {"pole": "P", "en": "I drop my plan if something more fun comes up.", "hi": "कुछ और मज़ेदार आ जाए तो मैं योजना छोड़ देता/देती हूँ।"}},
+    {"id": 113, "dim": "EI", "A": {"pole": "E", "en": "I like to explore new places with a crowd.", "hi": "मुझे नई जगहें समूह के साथ घूमना पसंद है।"}, "B": {"pole": "I", "en": "I like to explore new places quietly, alone or with one person.", "hi": "मुझे नई जगहें अकेले या किसी एक व्यक्ति के साथ आराम से देखना पसंद है।"}},
+    {"id": 114, "dim": "SN", "A": {"pole": "S", "en": "I find my way by following directions step by step.", "hi": "मैं रास्ता एक-एक क़दम के निर्देश पकड़कर खोजता/खोजती हूँ।"}, "B": {"pole": "N", "en": "I find my way by the general feel of the place.", "hi": "मैं जगह के सामान्य अंदाज़े से अपना रास्ता खोज लेता/लेती हूँ।"}},
+    {"id": 115, "dim": "TF", "A": {"pole": "T", "en": "Fairness means judging everyone by the same standard.", "hi": "निष्पक्षता का अर्थ है सबको एक ही मानदंड से परखना।"}, "B": {"pole": "F", "en": "Fairness means giving each person what they need.", "hi": "निष्पक्षता का अर्थ है हर व्यक्ति को वह देना जिसकी उसे ज़रूरत है।"}},
+    {"id": 116, "dim": "JP", "A": {"pole": "J", "en": "I like clear instructions on how finished work should look.", "hi": "मुझे पूरे हुए काम का रूप कैसा हो, इसके साफ़ निर्देश पसंद हैं।"}, "B": {"pole": "P", "en": "I like the freedom to decide how the finished work looks.", "hi": "मुझे पूरे हुए काम का रूप खुद तय करने की आज़ादी पसंद है।"}},
+    {"id": 117, "dim": "EI", "A": {"pole": "E", "en": "I show my excitement openly.", "hi": "मैं अपना उत्साह खुलकर ज़ाहिर करता/करती हूँ।"}, "B": {"pole": "I", "en": "I keep my excitement mostly inside.", "hi": "मैं अपना उत्साह ज़्यादातर अपने भीतर रखता/रखती हूँ।"}},
+    {"id": 118, "dim": "SN", "A": {"pole": "S", "en": "I like to see the result of my work soon.", "hi": "मुझे अपने काम का नतीजा जल्दी देखना पसंद है।"}, "B": {"pole": "N", "en": "I am happy to work on something whose result is far away.", "hi": "जिस काम का नतीजा दूर हो, उस पर भी मैं ख़ुशी से लगा रह सकता/सकती हूँ।"}},
+    {"id": 119, "dim": "TF", "A": {"pole": "T", "en": "I stay objective even when it is about my friends.", "hi": "मेरे दोस्तों की बात हो तब भी मैं निष्पक्ष रह पाता/पाती हूँ।"}, "B": {"pole": "F", "en": "I find it hard to be objective about my friends.", "hi": "अपने दोस्तों के बारे में निष्पक्ष रहना मुझे कठिन लगता है।"}},
+    {"id": 120, "dim": "JP", "A": {"pole": "J", "en": "I plan my holidays and pocket money carefully.", "hi": "मैं छुट्टियों और जेब-ख़र्च की योजना ध्यान से बनाता/बनाती हूँ।"}, "B": {"pole": "P", "en": "I spend and plan as things come up.", "hi": "मैं ख़र्च और योजना ज़रूरत आने पर तय करता/करती हूँ।"}}
+  ],
+  "item_count": 120,
+  "items_per_dimension": 30,
+  "estimated_minutes": "30-40",
+  "delivery_note": "Deliver in 4 blocks of 30 questions with a short break screen between blocks. Auto-save every answer. Allow finishing across two sittings on the same or next day.",
+  "display_note": "Randomise which statement is shown first (A or B) for each question, and shuffle question order inside each block. Always score by the pole of the chosen statement, never by position."
+}
