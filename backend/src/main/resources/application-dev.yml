@@ -1,0 +1,14 @@
+spring:
+  mail:
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+logging:
+  level:
+    com.assessment.platform: INFO
+    org.springframework.security: INFO
+
