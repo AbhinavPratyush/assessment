@@ -59,7 +59,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/students").permitAll()
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/admin/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/reports/download/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/reports/*/download").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasAnyRole("ADMIN", "SCHOOL_COUNSELLOR")
                         .anyRequest().authenticated()
                 )
