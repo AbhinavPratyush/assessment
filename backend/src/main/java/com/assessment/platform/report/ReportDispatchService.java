@@ -17,8 +17,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Async;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -30,7 +33,10 @@ import java.security.MessageDigest;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class ReportDispatchService {
@@ -57,6 +63,7 @@ public class ReportDispatchService {
     private final EmailService emailService;
     private final AppProperties appProperties;
     private final ReportDispatchService self;
+    private final Set<Long> inFlightReportIds = ConcurrentHashMap.newKeySet();
 
     public ReportDispatchService(
             ReportRepository reportRepository,
@@ -94,8 +101,35 @@ public class ReportDispatchService {
         report.setUpdatedAt(Instant.now());
         report = reportRepository.save(report);
 
-        self.dispatchAsync(report.getId());
+        final Long savedReportId = report.getId();
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    if (self != null) {
+                        self.dispatchAsync(savedReportId);
+                    }
+                }
+            });
+        } else if (self != null) {
+            self.dispatchAsync(savedReportId);
+        }
         return report;
+    }
+
+    @Scheduled(fixedDelayString = "${app.report.pending-sweep-ms:15000}")
+    public void recoverPendingReports() {
+        List<Long> stuckIds = reportRepository.findStuckPendingReportIds(Instant.now().minusSeconds(15));
+        for (Long reportId : stuckIds) {
+            if (!inFlightReportIds.contains(reportId)) {
+                log.info("Recovering pending report reportId={}", reportId);
+                if (self != null) {
+                    self.dispatchAsync(reportId);
+                } else {
+                    processReportDelivery(reportId, 2000L);
+                }
+            }
+        }
     }
 
     @Async
@@ -104,46 +138,62 @@ public class ReportDispatchService {
     }
 
     public void processReportDelivery(Long reportId, long initialBackoffMs) {
-        Report report = reportRepository.findById(reportId).orElse(null);
-        if (report == null) return;
-
-        Student student = report.getStudent();
-        if (student.getDeletedAt() != null) return;
-
+        if (reportId == null || !inFlightReportIds.add(reportId)) {
+            return;
+        }
         try {
-            Result personalityResult = resultRepository
-                    .findTopByStudentIdAndTestDefinitionCodeOrderByComputedAtDesc(student.getId(), "PTI-DRAFT-2")
+            Report report = reportRepository.findByIdWithDetails(reportId)
+                    .or(() -> reportRepository.findById(reportId))
                     .orElse(null);
-            Result tmtResult = resultRepository
-                    .findTopByStudentIdAndTestDefinitionCodeOrderByComputedAtDesc(student.getId(), "TMT-V1")
-                    .orElse(null);
+            if (report == null) {
+                log.warn("Skipping report generation; reportId={} not found", reportId);
+                return;
+            }
 
-            String xhtml = htmlBuilder.buildXhtml(student, personalityResult, tmtResult, report.getLanguage());
-            byte[] pdfBytes = pdfRenderer.renderPdf(xhtml);
+            Student student = report.getStudent();
+            if (student == null || student.getDeletedAt() != null) {
+                return;
+            }
 
-            Path storageDir = Path.of(appProperties.getReport().getStorageDir());
-            Files.createDirectories(storageDir);
-            String filename = "report-student-" + student.getId() + "-attempt-" + report.getAttempt().getId() + ".pdf";
-            Path pdfPath = storageDir.resolve(filename);
-            Files.write(pdfPath, pdfBytes);
+            log.info("Generating bilingual PDF report reportId={} attemptId={}", reportId, report.getAttempt().getId());
+            try {
+                Result personalityResult = resultRepository
+                        .findTopByStudentIdAndTestDefinitionCodeOrderByComputedAtDesc(student.getId(), "PTI-DRAFT-2")
+                        .orElse(null);
+                Result tmtResult = resultRepository
+                        .findTopByStudentIdAndTestDefinitionCodeOrderByComputedAtDesc(student.getId(), "TMT-V1")
+                        .orElse(null);
 
-            Instant expiresAt = Instant.now().plus(appProperties.getReport().getDownloadTtlHours(), ChronoUnit.HOURS);
-            String rawToken = createSignedToken(report.getId(), expiresAt.getEpochSecond());
+                String xhtml = htmlBuilder.buildXhtml(student, personalityResult, tmtResult, report.getLanguage());
+                byte[] pdfBytes = pdfRenderer.renderPdf(xhtml);
 
-            report.setPdfPath(pdfPath.toAbsolutePath().toString());
-            report.setDownloadTokenHash(OtpAuthService.sha256(rawToken));
-            report.setTokenExpiresAt(expiresAt);
-            report.setUpdatedAt(Instant.now());
-            reportRepository.save(report);
+                Path storageDir = Path.of(appProperties.getReport().getStorageDir());
+                Files.createDirectories(storageDir);
+                String filename = "report-student-" + student.getId() + "-attempt-" + report.getAttempt().getId() + ".pdf";
+                Path pdfPath = storageDir.resolve(filename);
+                Files.write(pdfPath, pdfBytes);
+                log.info("Stored bilingual PDF reportId={} bytes={}", reportId, pdfBytes.length);
 
-            String downloadUrl = appProperties.getApiBaseUrl() + "/api/v1/reports/" + report.getId() + "/download?token=" + rawToken;
-            sendWithRetries(report, student, downloadUrl, pdfBytes, filename, initialBackoffMs);
-        } catch (Exception e) {
-            log.error("Report generation failed reportId={} error={}", reportId, e.getClass().getSimpleName());
-            report.setEmailStatus("FAILED");
-            report.setLastError(e.getMessage());
-            report.setUpdatedAt(Instant.now());
-            reportRepository.save(report);
+                Instant expiresAt = Instant.now().plus(appProperties.getReport().getDownloadTtlHours(), ChronoUnit.HOURS);
+                String rawToken = createSignedToken(report.getId(), expiresAt.getEpochSecond());
+
+                report.setPdfPath(pdfPath.toAbsolutePath().toString());
+                report.setDownloadTokenHash(OtpAuthService.sha256(rawToken));
+                report.setTokenExpiresAt(expiresAt);
+                report.setUpdatedAt(Instant.now());
+                reportRepository.save(report);
+
+                String downloadUrl = appProperties.getApiBaseUrl() + "/api/v1/reports/" + report.getId() + "/download?token=" + rawToken;
+                sendWithRetries(report, student, downloadUrl, pdfBytes, filename, initialBackoffMs);
+            } catch (Exception e) {
+                log.error("Report generation failed reportId={} error={}", reportId, e.getClass().getSimpleName(), e);
+                report.setEmailStatus("FAILED");
+                report.setLastError(e.getMessage());
+                report.setUpdatedAt(Instant.now());
+                reportRepository.save(report);
+            }
+        } finally {
+            inFlightReportIds.remove(reportId);
         }
     }
 
