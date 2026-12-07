@@ -1,0 +1,253 @@
+{
+  "status": "DRAFT - wording seeded from sample-report.html for psychologist review",
+  "title": "My Personality and Focus Report",
+  "pilotBanner": "PILOT VERSION. Wording and cut-offs are drafts under review and are never used for school marks or placement.",
+  "logoPlaceholder": "[School / Organisation logo here]",
+  "footerOrgPlaceholder": "[School / Organisation name and contact]",
+  "footerPilotNote": "Pilot version - guidance only",
+  "footerStandardNote": "Guidance & screening summary",
+  "meta": {
+    "classLabel": "Class",
+    "rollLabel": "Roll no.",
+    "schoolLabel": "School",
+    "dateLabel": "Date of test",
+    "testsLabel": "Tests taken",
+    "languageLabel": "Report language",
+    "testPersonalityName": "Personality Preferences",
+    "testTmtName": "Trail Making Activity",
+    "langNames": {
+      "EN": "English",
+      "HI": "Hindi",
+      "BOTH": "English + Hindi"
+    }
+  },
+  "section1": {
+    "heading": "1. Your personality preferences",
+    "intro": "These show how you tend to like doing things. They describe preferences, not fixed traits, and they can grow and change.",
+    "pendingNote": "You have not completed the Personality Preferences questionnaire yet.",
+    "of30": "of 30",
+    "answersLabel": "answers",
+    "balancedSuffix": "50-50 (15 of 30 each) - balanced (shown as {{pole}} for the code, borderline)",
+    "bands": {
+      "BALANCED": "balanced",
+      "SLIGHT": "slight preference",
+      "CLEAR": "clear preference",
+      "STRONG": "strong preference"
+    },
+    "poles": {
+      "E": "Outward",
+      "I": "Inward",
+      "S": "Practical",
+      "N": "Imaginative",
+      "T": "Logic-led",
+      "F": "People-led",
+      "J": "Planned",
+      "P": "Flexible"
+    },
+    "fig1Title": "Figure 1. Your answers by style, as a share of 30 questions per scale"
+  },
+  "section2": {
+    "heading": "2. What this may mean for you",
+    "strengthsTitle": "Your strengths",
+    "growthTitle": "Things you can grow",
+    "studyHabitsTitle": "Study habits that may suit you"
+  },
+  "types": {
+    "ENFP": {
+      "styleName": "The \"Explorer\" style",
+      "tagline": "you lean toward people, ideas, and flexibility.",
+      "strengths": ["You come up with new ideas and enjoy exploring \"what if\".", "You understand how other people feel and can make them comfortable.", "You adapt quickly when plans change."],
+      "growth": ["Turning ideas into small, finished steps with dates.", "Giving direct feedback when a situation needs it, even if it feels uncomfortable.", "Starting early on long tasks so that the deadline does not become stressful."],
+      "studyHabits": ["Study in short blocks (25-30 minutes) with a small break, and vary the subject.", "Explain a topic to a friend or family member. Talking it out helps you remember it.", "Keep a simple weekly planner with just 3 priorities per day.", "Connect new topics to real examples or stories you care about."]
+    },
+    "ENFJ": {
+      "styleName": "The \"Mentor\" style",
+      "tagline": "you lean toward people, possibilities, and clear plans.",
+      "strengths": ["You bring groups together and help classmates feel heard.", "You see big-picture connections and turn them into organised action.", "You stay dependable when leading team projects."],
+      "growth": ["Saying no to extra tasks so you do not overcommit.", "Taking quiet time to recharge after busy group activities.", "Checking objective facts before deciding on behalf of a group."],
+      "studyHabits": ["Lead or join a focused peer study group with a clear agenda.", "Teach tricky concepts aloud to revise them deeply.", "Use a colour-coded weekly timetable with buffer slots."]
+    },
+    "ENTP": {
+      "styleName": "The \"Debater\" style",
+      "tagline": "you lean toward lively discussion, ideas, and flexibility.",
+      "strengths": ["You spot creative angles and question assumptions constructively.", "You enjoy solving unfamiliar puzzles and brainstorming.", "You think quickly on your feet during discussions."],
+      "growth": ["Following through on routine practice after the exciting start.", "Listening patiently when peers share emotional concerns.", "Keeping daily study materials organised."],
+      "studyHabits": ["Use mind maps and 'why/how' questions to master concepts.", "Set short 25-minute timers for repetitive problem sets.", "Pair up with a structured friend for accountability checks."]
+    },
+    "ENTJ": {
+      "styleName": "The \"Organiser\" style",
+      "tagline": "you lean toward action, big ideas, logic, and structure.",
+      "strengths": ["You set clear targets and map out efficient steps to reach them.", "You stay calm and logical under exam or deadline pressure.", "You enjoy taking initiative in group tasks."],
+      "growth": ["Slowing down to hear quieter teammates' perspectives.", "Giving encouragement alongside direct critique.", "Leaving room for unexpected discoveries when plans shift."],
+      "studyHabits": ["Break syllabus chapters into measurable weekly milestones.", "Practice timed mock tests and analyse error patterns.", "Schedule deliberate short breaks to avoid burnout."]
+    },
+    "INFP": {
+      "styleName": "The \"Dreamer\" style",
+      "tagline": "you lean toward quiet reflection, imagination, values, and flexibility.",
+      "strengths": ["You think deeply about meaning, stories, and what matters to people.", "You bring originality and empathy to creative writing and projects.", "You stay true to your personal values."],
+      "growth": ["Breaking large assignments into small dated checkpoints.", "Sharing your ideas aloud in class even before they feel perfect.", "Balancing inspiration with steady daily revision."],
+      "studyHabits": ["Create a calm, distraction-free study corner.", "Relate abstract topics to personal stories or visual sketches.", "Start homework with an easy 10-minute warm-up step."]
+    },
+    "INFJ": {
+      "styleName": "The \"Guide\" style",
+      "tagline": "you lean toward quiet depth, insight, care, and structure.",
+      "strengths": ["You notice underlying patterns and understand people thoughtfully.", "You combine creativity with steady follow-through.", "You care deeply about meaningful goals."],
+      "growth": ["Voicing your needs early instead of carrying stress quietly.", "Accepting 'good enough' drafts rather than waiting for perfection.", "Taking breaks from heavy planning to relax."],
+      "studyHabits": ["Summarise chapters in your own words in a quiet space.", "Keep a structured study checklist with realistic daily limits.", "Discuss tricky themes one-on-one with a teacher or friend."]
+    },
+    "INTP": {
+      "styleName": "The \"Thinker\" style",
+      "tagline": "you lean toward quiet curiosity, theories, logic, and flexibility.",
+      "strengths": ["You enjoy understanding how systems and ideas work from first principles.", "You analyse problems objectively without getting flustered.", "You think independently and spot logical gaps."],
+      "growth": ["Practising regular written exam answers, not just mental understanding.", "Tracking deadlines with simple reminders.", "Explaining your reasoning step-by-step so others can follow."],
+      "studyHabits": ["Ask 'why does this formula work?' before memorising.", "Use short focused blocks for writing out full practice solutions.", "Keep one single notebook or digital folder per subject."]
+    },
+    "INTJ": {
+      "styleName": "The \"Strategist\" style",
+      "tagline": "you lean toward quiet focus, long-range vision, logic, and planning.",
+      "strengths": ["You design clear long-term study plans and stick to them.", "You grasp complex systems and abstract concepts quickly.", "You work effectively and independently."],
+      "growth": ["Welcoming feedback and collaborative ideas from classmates.", "Remembering that people's feelings matter in group decisions.", "Staying flexible when timetables change unexpectedly."],
+      "studyHabits": ["Map out monthly exam preparation backward from test dates.", "Focus on deep conceptual mastery and past-paper analysis.", "Include short social or outdoor breaks every day."]
+    },
+    "ESFP": {
+      "styleName": "The \"Performer\" style",
+      "tagline": "you lean toward people, hands-on action, warmth, and spontaneity.",
+      "strengths": ["You bring energy and warmth to classrooms and teams.", "You learn fast through hands-on activities and real examples.", "You help others feel included and upbeat."],
+      "growth": ["Setting aside quiet solo time for steady revision.", "Planning long projects ahead instead of leaving them to the last day.", "Reviewing small details carefully before submitting work."],
+      "studyHabits": ["Use flashcards, role-play, and hands-on experiments.", "Study with a small, focused partner to stay on track.", "Keep a simple checklist of today's 3 must-do tasks."]
+    },
+    "ESFJ": {
+      "styleName": "The \"Supporter\" style",
+      "tagline": "you lean toward people, practical care, harmony, and steady routines.",
+      "strengths": ["You notice practical needs and support classmates reliably.", "You keep group tasks organised and harmonious.", "You work steadily when expectations are clear."],
+      "growth": ["Handling constructive criticism without taking it personally.", "Trying unfamiliar open-ended approaches when standard rules don't fit.", "Prioritising your own study time before helping everyone else."],
+      "studyHabits": ["Follow a regular daily study routine at the same desk.", "Quiz yourself with friends using structured chapter notes.", "Use neat checklists to tick off completed topics."]
+    },
+    "ESTP": {
+      "styleName": "The \"Doer\" style",
+      "tagline": "you lean toward action, practical problem-solving, logic, and flexibility.",
+      "strengths": ["You stay pragmatic and resourceful when solving immediate problems.", "You learn best by doing, building, and trying real examples.", "You stay energetic under hands-on challenges."],
+      "growth": ["Pausing to read long instructions and theory carefully.", "Building consistent daily revision habits before exam month.", "Checking how direct remarks land with more sensitive peers."],
+      "studyHabits": ["Solve practical numericals and real-world case examples first.", "Use crisp bullet notes instead of long paragraphs.", "Work in timed 25-minute sprints with clear targets."]
+    },
+    "ESTJ": {
+      "styleName": "The \"Coordinator\" style",
+      "tagline": "you lean toward people, practical facts, logic, and clear plans.",
+      "strengths": ["You organise tasks, timelines, and people efficiently.", "You rely on proven methods and finish work on time.", "You give clear, straightforward feedback."],
+      "growth": ["Staying open to creative or unconventional ideas from peers.", "Slowing down to hear feelings before jumping to solutions.", "Giving yourself permission to rest when tasks are done."],
+      "studyHabits": ["Maintain a structured timetable and tidy study space.", "Practise past papers under timed exam conditions.", "Review factual summaries and worked examples regularly."]
+    },
+    "ISFP": {
+      "styleName": "The \"Creator\" style",
+      "tagline": "you lean toward quiet focus, hands-on craft, care, and flexibility.",
+      "strengths": ["You notice concrete details, aesthetics, and practical beauty.", "You are gentle, observant, and supportive one-on-one.", "You learn best through personal practice and real examples."],
+      "growth": ["Speaking up in class discussions when you know the answer.", "Using a light calendar so deadlines don't sneak up.", "Practising dry theory topics in small daily doses."],
+      "studyHabits": ["Use diagrams, colour notes, and step-by-step examples.", "Study in a peaceful environment with gentle background order.", "Break revision into short, concrete goals."]
+    },
+    "ISFJ": {
+      "styleName": "The \"Helper\" style",
+      "tagline": "you lean toward quiet steadiness, practical detail, care, and planning.",
+      "strengths": ["You are thorough, dependable, and attentive to details.", "You remember facts and examples accurately when you practise.", "You support friends and family thoughtfully."],
+      "growth": ["Sharing your views more confidently in group discussions.", "Saying no politely when your schedule is already full.", "Adapting calmly when instructions or routines change."],
+      "studyHabits": ["Make neat, step-by-step revision notes and review them regularly.", "Confirm exact syllabus and question formats early.", "Balance helping others with dedicated personal study hours."]
+    },
+    "ISTP": {
+      "styleName": "The \"Builder\" style",
+      "tagline": "you lean toward quiet observation, hands-on logic, and flexibility.",
+      "strengths": ["You stay calm and troubleshoot practical problems effectively.", "You understand how tools, formulas, and mechanisms work.", "You focus well on concrete, hands-on tasks."],
+      "growth": ["Writing out full steps in exams even when the answer feels obvious.", "Starting multi-week projects earlier.", "Sharing your thoughts with teammates during group work."],
+      "studyHabits": ["Learn through worked examples, labs, and diagrams.", "Keep study sessions concise and focused on problem-solving.", "Set simple weekly milestones for theory subjects."]
+    },
+    "ISTJ": {
+      "styleName": "The \"Planner\" style",
+      "tagline": "you lean toward quiet concentration, facts, logic, and structure.",
+      "strengths": ["You are consistent, accurate, and honour commitments.", "You prepare methodically using verified facts and past examples.", "You keep notes and schedules well organised."],
+      "growth": ["Exploring new study methods when an old one stalls.", "Being patient with open-ended creative projects.", "Taking breaks without feeling guilty about resting."],
+      "studyHabits": ["Follow a steady daily timetable with clear chapter targets.", "Use summary tables, solved examples, and regular mock tests.", "Keep all subject folders neatly indexed."]
+    }
+  },
+  "section3": {
+    "streamChoiceHeading": "3. Thinking about your subject stream (Class {{classLevel}})",
+    "streamChoiceNote": "These are ideas to explore, not instructions. Your interests, school marks, your family's discussions and a counsellor's advice matter more than any single test.",
+    "directionHeader": "Direction to explore",
+    "fitHeader": "Why it might fit your preferences",
+    "actionHeader": "What you can do now",
+    "streamChoiceRows": [
+      {"direction": "Humanities / Social sciences (e.g., psychology, journalism, law, design, languages)", "fit": "Explores people, society, communication, and big-picture themes."},
+      {"direction": "Commerce with analytics or enterprise (e.g., business, economics, accounting, marketing)", "fit": "Combines structured numbers with real-world decisions and teamwork."},
+      {"direction": "Science (PCM / PCB, engineering, medicine, life sciences, research)", "fit": "Fits curiosity about how things work; build steady daily practice habits."},
+      {"direction": "Vocational / skill-based paths (e.g., digital design, media, hospitality, coding)", "fit": "Hands-on, project-driven learning with practical everyday outcomes."}
+    ],
+    "streamChoiceActions": [
+      "Talk to 2-3 people working in fields that interest you.",
+      "Try small projects: a club activity, a science model, a blog, or a simple business idea.",
+      "Revisit this report with your parents and your school counsellor before Class 11."
+    ],
+    "streamChosenHeading": "3. Pathways and study habits for your stream ({{stream}})",
+    "streamChosenNote": "You have already chosen your Class {{classLevel}} stream. Use these suggestions to match your learning preferences to degrees, careers, and exam preparation.",
+    "streamChosenByStream": {
+      "SCIENCE_PCM": {
+        "pathways": ["Engineering, Computer Science, Architecture, Data Science, Pure Sciences, Defence/Aviation"],
+        "examHabits": ["Practise timed numerical problem sets daily.", "Keep a concise formula and error-log notebook.", "Balance concept depth with regular mock tests."]
+      },
+      "SCIENCE_PCB": {
+        "pathways": ["Medicine, Allied Health, Biotechnology, Pharmacy, Life Sciences, Psychology"],
+        "examHabits": ["Use visual diagrams and spaced-repetition flashcards for terminology.", "Practise NCERT/core concept recall alongside application MCQs.", "Review weak chapters weekly rather than cramming."]
+      },
+      "COMMERCE": {
+        "pathways": ["B.Com / CA / CS, Economics, Finance, Business Management (BBA), Analytics, Law"],
+        "examHabits": ["Practise ledger, balance-sheet, and quantitative case problems cleanly.", "Link economics concepts to current business news.", "Check calculations step-by-step to avoid careless errors."]
+      },
+      "HUMANITIES": {
+        "pathways": ["Psychology, Law, Journalism & Media, Public Policy, Design, Languages, Civil Services"],
+        "examHabits": ["Structure long answers with clear headings, evidence, and examples.", "Practise timed essay writing and reading comprehension.", "Build a portfolio or reading log around your favourite subjects."]
+      },
+      "VOCATIONAL": {
+        "pathways": ["Digital Media & Design, IT/Software Skills, Hospitality, Retail Management, Applied Crafts"],
+        "examHabits": ["Document real hands-on projects in a portfolio.", "Pair practical workshops with strong foundational communication skills.", "Seek short internships or school-club leadership roles."]
+      }
+    }
+  },
+  "section4": {
+    "heading": "4. Trail Making Activity: focus and switching",
+    "intro": "This short on-screen activity looks at how quickly you can follow a sequence (Part A) and switch between numbers and letters (Part B).",
+    "pendingNote": "You have not completed the Trail Making Activity yet.",
+    "colMetric": "",
+    "colTime": "Time",
+    "colWrong": "Wrong taps",
+    "partARow": "Part A (1 to 25)",
+    "partBRow": "Part B (1-A-2-B ...)",
+    "bMinusARow": "Extra time for switching (B minus A)",
+    "secondsUnit": "seconds",
+    "secondsShort": "s",
+    "partALabel": "Part A",
+    "partBLabel": "Part B",
+    "wrongTapsSuffix": "wrong taps",
+    "tapNumberAxis": "Tap number",
+    "fig2Title": "Figure 2. Your time on each part (seconds) and wrong taps",
+    "fig2RatioNote": "Part B took about {{ratio}} times as long as Part A. This is common because B needs switching.",
+    "fig3Title": "Figure 3. Seconds taken per tap, in order. Red dots mark wrong taps.",
+    "normsPlaceholder": "Typical range for your age: will appear here once age norms are available.",
+    "normsMissingTitle": "Comparison with other students:",
+    "normsMissingBody": "not shown yet. Age-wise comparison numbers are not available in this version, so this page shows your own times only.",
+    "normsReadyTitle": "Age-wise comparison (Age {{age}}, n={{n}}):",
+    "normsBands": {
+      "ABOVE_TYPICAL": "Faster than typical range for your age",
+      "TYPICAL": "Within typical range for your age",
+      "BELOW_TYPICAL": "Slower than typical range for your age (take your time and keep practising)"
+    },
+    "whatThisTellsTitle": "What this tells you",
+    "whatThisTellsBody": "Part B is harder for everyone because your mind switches between two kinds of items. Taking longer on Part B is normal. Completing both parts shows steady persistence.",
+    "tipsTitle": "Tips to keep your focus sharp",
+    "tips": [
+      "Sleep 8-9 hours. It makes a bigger difference to attention than anything else.",
+      "Switch off notifications for 25 minutes while studying.",
+      "Practise switching tasks on purpose, for example alternating between maths problems and reading."
+    ]
+  },
+  "disclaimer": {
+    "title": "Important:",
+    "body": "This report is a guidance and screening-style activity. It is not a diagnosis and does not measure intelligence or marks. If you or your parents have concerns about learning, attention or stress, please speak to a school counsellor or a qualified specialist."
+  }
+}
+
