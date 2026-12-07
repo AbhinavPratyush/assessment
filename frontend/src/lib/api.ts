@@ -1,0 +1,97 @@
+export interface ProblemDetail {
+  type?: string;
+  title?: string;
+  status?: number;
+  detail?: string;
+  code?: string;
+  errors?: Record<string, string>;
+}
+
+export class ApiError extends Error {
+  status: number;
+  code?: string;
+  fieldErrors?: Record<string, string>;
+
+  constructor(status: number, message: string, code?: string, fieldErrors?: Record<string, string>) {
+    super(message);
+    this.status = status;
+    this.code = code;
+    this.fieldErrors = fieldErrors;
+  }
+}
+
+const ACCESS_KEY = 'assessment_access_token';
+const REFRESH_KEY = 'assessment_refresh_token';
+
+export function getAccessToken(): string | null {
+  return localStorage.getItem(ACCESS_KEY);
+}
+
+export function getRefreshToken(): string | null {
+  return localStorage.getItem(REFRESH_KEY);
+}
+
+export function setSessionTokens(accessToken: string, refreshToken: string): void {
+  localStorage.setItem(ACCESS_KEY, accessToken);
+  localStorage.setItem(REFRESH_KEY, refreshToken);
+}
+
+export function clearSessionTokens(): void {
+  localStorage.removeItem(ACCESS_KEY);
+  localStorage.removeItem(REFRESH_KEY);
+}
+
+async function parseError(res: Response): Promise<ApiError> {
+  try {
+    const data = (await res.json()) as ProblemDetail;
+    return new ApiError(res.status, data.detail || data.title || 'Request failed', data.code, data.errors);
+  } catch {
+    return new ApiError(res.status, res.statusText || 'Request failed');
+  }
+}
+
+async function tryRefreshToken(): Promise<string | null> {
+  const refresh = getRefreshToken();
+  if (!refresh) return null;
+  const res = await fetch('/api/v1/auth/refresh', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refreshToken: refresh }),
+  });
+  if (!res.ok) {
+    clearSessionTokens();
+    return null;
+  }
+  const data = await res.json();
+  setSessionTokens(data.accessToken, data.refreshToken);
+  return data.accessToken;
+}
+
+export async function apiFetch<T>(path: string, init: RequestInit = {}, auth = false): Promise<T> {
+  const headers = new Headers(init.headers || {});
+  if (!headers.has('Content-Type') && init.body) {
+    headers.set('Content-Type', 'application/json');
+  }
+  if (auth) {
+    const token = getAccessToken();
+    if (token) headers.set('Authorization', `Bearer ${token}`);
+  }
+
+  let res = await fetch(`/api/v1${path}`, { ...init, headers });
+  if (auth && res.status === 401) {
+    const refreshed = await tryRefreshToken();
+    if (refreshed) {
+      headers.set('Authorization', `Bearer ${refreshed}`);
+      res = await fetch(`/api/v1${path}`, { ...init, headers });
+    }
+  }
+
+  if (!res.ok) {
+    throw await parseError(res);
+  }
+  if (res.status === 204) {
+    return undefined as T;
+  }
+  return (await res.json()) as T;
+}
+
