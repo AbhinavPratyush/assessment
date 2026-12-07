@@ -94,8 +94,8 @@ class TmtNormsServiceTest {
     void parsesCsvNormsImportCorrectly() {
         String csv = """
                 age_years,metric,mean,sd,n,scale,source,version
-                13,time_A,42.5,9.1,34,"Pilot Dec 2026",v1
-                13,time_B,95.2,18.4,34,"Pilot Dec 2026",v1
+                13,time_A,42.5,9.1,34,raw,"Pilot Dec 2026",v1
+                13,time_B,95.2,18.4,34,raw,"Pilot Dec 2026",v1
                 """;
         when(tmtNormRepository.save(any(TmtNorm.class))).thenAnswer(inv -> inv.getArgument(0));
         int count = normsService.importCsv(csv);
