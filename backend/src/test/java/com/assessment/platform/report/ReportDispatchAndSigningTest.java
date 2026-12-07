@@ -18,7 +18,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Optional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -105,6 +108,59 @@ class ReportDispatchAndSigningTest {
         verify(emailService, times(3)).sendReportEmail(any(), any(), any(), any(), any(), any(), any());
         assertThat(report.getRetries()).isEqualTo(3);
         assertThat(report.getEmailStatus()).isEqualTo("FAILED");
+    }
+
+    @Test
+    void defersAsyncDispatchUntilAfterTransactionCommit() {
+        Student student = new Student();
+        student.setPreferredLanguage("BOTH");
+        TestAttempt attempt = mock(TestAttempt.class);
+        when(attempt.getStudent()).thenReturn(student);
+        when(testAttemptRepository.findById(55L)).thenReturn(Optional.of(attempt));
+        when(reportRepository.findByAttemptId(55L)).thenReturn(Optional.empty());
+        when(reportRepository.save(any(Report.class))).thenAnswer(inv -> {
+            Report r = inv.getArgument(0);
+            try {
+                var f = Report.class.getDeclaredField("id");
+                f.setAccessible(true);
+                f.set(r, 77L);
+            } catch (Exception ignored) {}
+            return r;
+        });
+
+        ReportDispatchService selfProxy = mock(ReportDispatchService.class);
+        ReportDispatchService txService = new ReportDispatchService(
+                reportRepository, testAttemptRepository, resultRepository,
+                htmlBuilder, pdfRenderer, emailService, props, selfProxy
+        );
+
+        TransactionSynchronizationManager.initSynchronization();
+        try {
+            txService.enqueueReportGeneration(55L);
+            verify(selfProxy, never()).dispatchAsync(any());
+
+            for (TransactionSynchronization sync : TransactionSynchronizationManager.getSynchronizations()) {
+                sync.afterCommit();
+            }
+            verify(selfProxy, times(1)).dispatchAsync(77L);
+        } finally {
+            TransactionSynchronizationManager.clearSynchronization();
+        }
+    }
+
+    @Test
+    void recoversStuckPendingReportsViaScheduledSweep() {
+        ReportDispatchService selfProxy = mock(ReportDispatchService.class);
+        ReportDispatchService sweepService = new ReportDispatchService(
+                reportRepository, testAttemptRepository, resultRepository,
+                htmlBuilder, pdfRenderer, emailService, props, selfProxy
+        );
+
+        when(reportRepository.findStuckPendingReportIds(any(Instant.class))).thenReturn(List.of(1L, 2L));
+        sweepService.recoverPendingReports();
+
+        verify(selfProxy).dispatchAsync(1L);
+        verify(selfProxy).dispatchAsync(2L);
     }
 }
 
