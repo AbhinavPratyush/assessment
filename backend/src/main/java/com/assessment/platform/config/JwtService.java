@@ -42,14 +42,15 @@ public class JwtService {
     public String issueStudentAccessToken(Long studentId, Long schoolId) {
         Instant now = Instant.now();
         Instant exp = now.plus(props.getJwt().getAccessTtlMinutes(), ChronoUnit.MINUTES);
-        return Jwts.builder()
+        var builder = Jwts.builder()
                 .subject("student:" + studentId)
-                .claims(Map.of(
-                        "actorType", "STUDENT",
-                        "uid", studentId,
-                        "role", "ROLE_STUDENT",
-                        "schoolId", schoolId
-                ))
+                .claim("actorType", "STUDENT")
+                .claim("uid", studentId)
+                .claim("role", "ROLE_STUDENT");
+        if (schoolId != null) {
+            builder.claim("schoolId", schoolId);
+        }
+        return builder
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(exp))
                 .signWith(signingKey)
