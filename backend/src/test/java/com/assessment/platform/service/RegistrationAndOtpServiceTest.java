@@ -126,7 +126,7 @@ class RegistrationAndOtpServiceTest {
         ArgumentCaptor<Consent> consentCaptor = ArgumentCaptor.forClass(Consent.class);
         verify(consentRepository).save(consentCaptor.capture());
         assertThat(consentCaptor.getValue().getIp()).isEqualTo("10.0.0.5");
-        assertThat(consentCaptor.getValue().getTextVersion()).isEqualTo("DPDP-2026-v1-DRAFT");
+        assertThat(consentCaptor.getValue().getTextVersion()).isEqualTo("DPDP-2026-v1");
         verify(emailService).sendOtpEmail(eq("aarav@example.com"), anyString(), eq("EN"));
     }
 
