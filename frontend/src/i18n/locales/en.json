@@ -2,7 +2,6 @@
   "app": {
     "title": "Student Preferences & Focus Portal",
     "subtitle": "Classes 8–12 Guidance & Screening Activity",
-    "pilotBadge": "Pilot Version",
     "signOut": "Sign out"
   },
   "steps": {
@@ -13,9 +12,9 @@
   "landing": {
     "heading": "Discover your learning style and focus habits",
     "lead": "Two calm, non-diagnostic activities for school students in Classes 8–12. There are no right or wrong answers, and nothing affects school marks.",
-    "card1Title": "Personality Preferences",
+    "card1Title": "SWOT analysis test",
     "card1Body": "120 simple pairs in 4 short blocks (about 30–40 minutes). You can take breaks or continue across two sittings.",
-    "card2Title": "Trail Making Activity",
+    "card2Title": "Psychometric assessment",
     "card2Body": "A quick 10-minute on-screen sequence and switching activity (requires a tablet or laptop screen of 768px or wider).",
     "privacyNote": "Parents or guardians provide verifiable consent (DPDP Act 2023), and your bilingual PDF report is emailed to both you and your parent.",
     "primaryCta": "Start Assessment",
@@ -88,6 +87,10 @@
     "dailyLimitBanner": "You have reached your school's daily limit of completed tests for today. Please come back tomorrow for your next assessment.",
     "duration": "Approx. {{minutes}} min",
     "items": "{{count}} items",
+    "customNames": {
+      "PTI-DRAFT-2": "SWOT analysis test",
+      "TMT-V1": "Psychometric assessment"
+    },
     "status": {
       "NOT_STARTED": "Not Started",
       "IN_PROGRESS": "In Progress",
@@ -127,7 +130,7 @@
     "backToTests": "Back to Assessments"
   },
   "tmt": {
-    "title": "Trail Making Activity",
+    "title": "Psychometric assessment",
     "screenTooSmallTitle": "Larger Screen Required (768px+)",
     "screenTooSmallBody": "Please open this activity on a tablet or laptop/desktop with a screen width of at least 768px so the circles are clearly spaced and accurate.",
     "partATitle": "Part A — Follow the Numbers (1 → 2 → 3 ...)",
@@ -145,7 +148,7 @@
     "wrongTaps": "Wrong taps: {{count}}",
     "timeElapsed": "Time: {{seconds}}s / 300s",
     "wrongTapFlash": "Wrong circle! Keep going in order.",
-    "doneTitle": "Trail Making Activity Complete!",
+    "doneTitle": "Psychometric assessment complete!",
     "doneBody": "Thank you for completing both parts. Your focus activity has been recorded.",
     "retakeCooldown": "Retake available after cooldown period"
   },
@@ -173,12 +176,12 @@
     "email": "Email",
     "password": "Password",
     "signIn": "Sign In",
-    "dashboardTitle": "Cohort & Pilot Operations Dashboard",
+    "dashboardTitle": "Cohort & Assessment Operations Dashboard",
     "tabCohorts": "Cohorts & Reports",
     "tabQuestions": "Question Bank",
     "tabNorms": "TMT Norms",
     "exportCohort": "Export Cohort CSV (Minimal PII)",
-    "exportPilot": "Export Pilot Item-Analysis CSV",
+    "exportPilot": "Export Item-Analysis CSV",
     "reimportSeed": "Re-import Seed File",
     "importNormsCsv": "Import TMT Norms CSV",
     "downloadPdf": "PDF",
