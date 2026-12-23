@@ -43,13 +43,13 @@ public class SecurityConfig {
                             res.setStatus(HttpStatus.UNAUTHORIZED.value());
                             res.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
                             res.setCharacterEncoding(StandardCharsets.UTF_8.name());
-                            res.getWriter().write("{\"type\":\"https://assessment.local/errors/unauthorized\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Authentication is required.\"}");
+                            res.getWriter().write("{\"type\":\"urn:assessment:problem:unauthorized\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Authentication is required.\"}");
                         })
                         .accessDeniedHandler((req, res, e) -> {
                             res.setStatus(HttpStatus.FORBIDDEN.value());
                             res.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
                             res.setCharacterEncoding(StandardCharsets.UTF_8.name());
-                            res.getWriter().write("{\"type\":\"https://assessment.local/errors/forbidden\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not have permission to access this resource.\"}");
+                            res.getWriter().write("{\"type\":\"urn:assessment:problem:forbidden\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not have permission to access this resource.\"}");
                         })
                 )
                 .authorizeHttpRequests(auth -> auth
@@ -66,7 +66,10 @@ public class SecurityConfig {
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         if (props.isRequireHttps()) {
-            http.requiresChannel(channel -> channel.anyRequest().requiresSecure());
+            http.requiresChannel(channel -> channel
+                    .requestMatchers(req -> !"/api/v1/health".equals(req.getRequestURI())
+                            && !"/actuator/health".equals(req.getRequestURI()))
+                    .requiresSecure());
         }
 
         return http.build();
