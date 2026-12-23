@@ -8,12 +8,12 @@ import java.util.List;
 public class AppProperties {
 
     private boolean pilotMode = false;
-    private String baseUrl = "http://localhost:5173";
-    private String apiBaseUrl = "http://localhost:8080";
-    private String mailFrom = "noreply@assessment.local";
-    private List<String> corsAllowedOrigins = List.of("http://localhost:5173", "http://localhost:3000");
+    private String baseUrl = "";
+    private String apiBaseUrl = "";
+    private String mailFrom = "";
+    private List<String> corsAllowedOrigins = List.of();
     private int dataRetentionDays = 365;
-    private String consentTextVersion = "DPDP-2026-v1-DRAFT";
+    private String consentTextVersion = "DPDP-2026-v1";
     private boolean requireHttps = false;
     private Jwt jwt = new Jwt();
     private Otp otp = new Otp();
