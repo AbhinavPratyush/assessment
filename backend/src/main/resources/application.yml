@@ -68,3 +68,9 @@ app:
       TF: F
       JP: P
 
+branding:
+  org-name: ${BRANDING_ORG_NAME:[School / Organisation name and contact]}
+  logo: ${BRANDING_LOGO:classpath:branding/org-logo.png}
+  logo-small: ${BRANDING_LOGO_SMALL:classpath:branding/org-logo-small.png}
+  watermark: ${BRANDING_WATERMARK:classpath:branding/org-logo-watermark.png}
+
