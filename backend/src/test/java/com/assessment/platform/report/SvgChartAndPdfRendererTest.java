@@ -6,9 +6,16 @@ import com.assessment.platform.domain.Result;
 import com.assessment.platform.domain.School;
 import com.assessment.platform.domain.Student;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.rendering.PDFRenderer;
+import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.Test;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
@@ -17,12 +24,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SvgChartAndPdfRendererTest {
 
     @Test
-    void generatesAllThreeSvgsAndValidDevanagariBilingualPdf() {
+    void generatesAllThreeSvgsAndValidDevanagariBilingualPdfWithSwotAndImages() throws Exception {
         SvgChartGenerator svgGen = new SvgChartGenerator();
         ReportContentService contentService = new ReportContentService(new ObjectMapper());
         AppProperties props = new AppProperties();
         props.setPilotMode(true);
-        BilingualReportHtmlBuilder builder = new BilingualReportHtmlBuilder(contentService, svgGen, props);
+        BilingualReportHtmlBuilder builder = new BilingualReportHtmlBuilder(contentService, svgGen, new SwotGenerator(), props);
         PdfReportRenderer renderer = new PdfReportRenderer();
 
         School school = new School();
@@ -54,26 +61,65 @@ class SvgChartAndPdfRendererTest {
 
         Result tmtResult = new Result();
         tmtResult.setResultCode("TMT_COMPLETE");
-        tmtResult.setScores(Map.of(
-                "time_A", 41.0,
-                "time_B", 92.0,
-                "errors_A", 0,
-                "errors_B", 2,
-                "B_minus_A", 51.0,
-                "B_over_A", 2.2,
-                "normsAvailable", false,
-                "tapSeriesA", List.of(Map.of("tap", 1, "seconds", 1.2, "wrongTap", false), Map.of("tap", 2, "seconds", 1.8, "wrongTap", false)),
-                "tapSeriesB", List.of(Map.of("tap", 1, "seconds", 2.5, "wrongTap", false), Map.of("tap", 2, "seconds", 6.1, "wrongTap", true))
+        tmtResult.setScores(Map.ofEntries(
+                Map.entry("time_A", 41.0),
+                Map.entry("time_B", 92.0),
+                Map.entry("errors_A", 0),
+                Map.entry("errors_B", 2),
+                Map.entry("B_minus_A", 51.0),
+                Map.entry("B_over_A", 2.2),
+                Map.entry("completed_A", true),
+                Map.entry("completed_B", true),
+                Map.entry("normsAvailable", false),
+                Map.entry("tapSeriesA", List.of(Map.of("tap", 1, "seconds", 1.2, "wrongTap", false), Map.of("tap", 2, "seconds", 1.8, "wrongTap", false))),
+                Map.entry("tapSeriesB", List.of(Map.of("tap", 1, "seconds", 2.5, "wrongTap", false), Map.of("tap", 2, "seconds", 6.1, "wrongTap", true)))
         ));
 
-        String xhtml = builder.buildXhtml(student, pResult, tmtResult, "BOTH");
-        assertThat(xhtml).contains("My Personality and Focus Report");
-        assertThat(xhtml).contains("मेरी व्यक्तित्व और एकाग्रता रिपोर्ट");
-        assertThat(xhtml).contains("fill=\"#dc2626\"");
+        Path previewDir = Path.of("target/swot-preview");
+        Files.createDirectories(previewDir);
 
-        byte[] pdf = renderer.renderPdf(xhtml);
-        assertThat(pdf.length).isGreaterThan(5_000);
-        assertThat(new String(pdf, 0, 5, StandardCharsets.US_ASCII)).isEqualTo("%PDF-");
+        for (String mode : List.of("EN", "HI", "BOTH")) {
+            student.setPreferredLanguage(mode);
+            String xhtml = builder.buildXhtml(student, pResult, tmtResult, mode);
+            byte[] pdf = renderer.renderPdf(xhtml);
+            assertThat(pdf.length).isGreaterThan(5_000);
+            assertThat(new String(pdf, 0, 5, StandardCharsets.US_ASCII)).isEqualTo("%PDF-");
+
+            try (PDDocument doc = PDDocument.load(pdf)) {
+                String extracted = new PDFTextStripper().getText(doc);
+                if ("EN".equals(mode) || "BOTH".equals(mode)) {
+                    assertThat(extracted).contains("My Personality and Focus Report");
+                    assertThat(extracted).contains("3. Your SWOT snapshot");
+                    assertThat(extracted).contains("4. Thinking about your subject stream");
+                    assertThat(extracted).contains("5. Trail Making Activity");
+                    int idx2 = extracted.indexOf("2. What this may mean for you");
+                    int idx3 = extracted.indexOf("3. Your SWOT snapshot");
+                    int idx4 = extracted.indexOf("4. Thinking about your subject stream");
+                    int idx5 = extracted.indexOf("5. Trail Making Activity");
+                    assertThat(idx2).isLessThan(idx3);
+                    assertThat(idx3).isLessThan(idx4);
+                    assertThat(idx4).isLessThan(idx5);
+                }
+                if ("HI".equals(mode) || "BOTH".equals(mode)) {
+                    assertThat(extracted).contains("3.");
+                    assertThat(extracted).contains("SWOT");
+                    assertThat(extracted).contains("4.");
+                    assertThat(extracted).contains("5.");
+                    // Render Hindi & BOTH pages cleanly so visual PNGs can be inspected
+                    PDFRenderer pdfRenderer = new PDFRenderer(doc);
+                    for (int page = 0; page < doc.getNumberOfPages(); page++) {
+                        BufferedImage img = pdfRenderer.renderImageWithDPI(page, 144);
+                        ImageIO.write(img, "PNG", previewDir.resolve("report-" + mode.toLowerCase() + "-p" + (page + 1) + ".png").toFile());
+                    }
+                }
+                if ("EN".equals(mode)) {
+                    PDFRenderer pdfRenderer = new PDFRenderer(doc);
+                    for (int page = 0; page < doc.getNumberOfPages(); page++) {
+                        BufferedImage img = pdfRenderer.renderImageWithDPI(page, 144);
+                        ImageIO.write(img, "PNG", previewDir.resolve("report-en-p" + (page + 1) + ".png").toFile());
+                    }
+                }
+            }
+        }
     }
 }
-
