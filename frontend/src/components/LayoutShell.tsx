@@ -12,9 +12,19 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-slate-50 text-slate-800">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link to="/" className="flex flex-col">
-            <span className="text-lg font-bold text-brand">{t('app.title')}</span>
-            <span className="text-xs text-slate-500">{t('app.subtitle')}</span>
+          <Link to="/" className="flex items-center gap-3 min-w-0">
+            <img
+              src="/branding/org-logo-small.png"
+              alt="Organisation logo"
+              className="h-9 w-auto shrink-0 object-contain sm:h-10"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+            <div className="flex min-w-0 flex-col">
+              <span className="truncate text-base font-bold text-brand sm:text-lg">{t('app.title')}</span>
+              <span className="truncate text-xs text-slate-500">{t('app.subtitle')}</span>
+            </div>
           </Link>
           <div className="flex items-center gap-3">
             <LanguageToggle />
