@@ -7,7 +7,7 @@ import java.util.List;
 @ConfigurationProperties(prefix = "app")
 public class AppProperties {
 
-    private boolean pilotMode = true;
+    private boolean pilotMode = false;
     private String baseUrl = "http://localhost:5173";
     private String apiBaseUrl = "http://localhost:8080";
     private String mailFrom = "noreply@assessment.local";
