@@ -3,10 +3,10 @@ spring:
     properties:
       mail:
         smtp:
-          auth: true
+          auth: ${MAIL_SMTP_AUTH:true}
           starttls:
-            enable: true
-            required: true
+            enable: ${MAIL_STARTTLS_ENABLE:true}
+            required: ${MAIL_STARTTLS_REQUIRED:true}
 
 server:
   ssl:
@@ -14,10 +14,10 @@ server:
   servlet:
     session:
       cookie:
-        secure: true
+        secure: ${APP_REQUIRE_HTTPS:true}
 
 app:
-  require-https: true
+  require-https: ${APP_REQUIRE_HTTPS:true}
 
 logging:
   level:
