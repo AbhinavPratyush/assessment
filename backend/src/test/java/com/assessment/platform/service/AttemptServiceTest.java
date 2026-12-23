@@ -114,4 +114,29 @@ class AttemptServiceTest {
                 .isInstanceOf(ApiException.class)
                 .hasMessageContaining("Please answer all 2 questions");
     }
+
+    @Test
+    void allowsStartingTmtAfterFirstTestCompletesSameDay() {
+        School school = new School();
+        school.setMaxTestsPerDay(1);
+        Student student = new Student();
+        student.setSchool(school);
+
+        TestDefinition tmtDef = mock(TestDefinition.class);
+        when(tmtDef.getId()).thenReturn(2L);
+        when(tmtDef.getCode()).thenReturn("TMT-V1");
+        when(tmtDef.getModuleType()).thenReturn("TMT");
+        when(tmtDef.isActive()).thenReturn(true);
+
+        when(studentRepository.findActiveById(5L)).thenReturn(Optional.of(student));
+        when(testDefinitionRepository.findByCode("TMT-V1")).thenReturn(Optional.of(tmtDef));
+        when(testAttemptRepository.findByStudentIdOrderByStartedAtDesc(5L)).thenReturn(List.of());
+        when(testAttemptRepository.save(any(TestAttempt.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(answerRepository.findByAttemptIdWithDetails(any())).thenReturn(List.of());
+        when(questionFlagRepository.findByAttemptId(any())).thenReturn(List.of());
+
+        AttemptStateResponse state = attemptService.startOrResume(5L, "TMT-V1", "EN");
+        assertThat(state.testCode()).isEqualTo("TMT-V1");
+        assertThat(state.status()).isEqualTo("IN_PROGRESS");
+    }
 }
