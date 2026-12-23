@@ -97,15 +97,17 @@ public class AttemptService {
                     "You have already completed this assessment.");
         }
 
-        LocalDate todayIst = LocalDate.now(IST);
-        long submittedToday = testAttemptRepository.countSubmittedBetween(
-                studentId,
-                todayIst.atStartOfDay(IST).toInstant(),
-                todayIst.plusDays(1).atStartOfDay(IST).toInstant()
-        );
-        if (submittedToday >= student.getSchool().getMaxTestsPerDay()) {
-            throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "Daily Limit Reached", "DAILY_LIMIT_REACHED",
-                    "Daily assessment limit reached for today. Please continue tomorrow.");
+        if (!"TMT".equals(def.getModuleType())) {
+            LocalDate todayIst = LocalDate.now(IST);
+            long submittedToday = testAttemptRepository.countSubmittedBetween(
+                    studentId,
+                    todayIst.atStartOfDay(IST).toInstant(),
+                    todayIst.plusDays(1).atStartOfDay(IST).toInstant()
+            );
+            if (submittedToday >= student.getSchool().getMaxTestsPerDay()) {
+                throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "Daily Limit Reached", "DAILY_LIMIT_REACHED",
+                        "Daily assessment limit reached for today. Please continue tomorrow.");
+            }
         }
 
         TestAttempt attempt = new TestAttempt();
