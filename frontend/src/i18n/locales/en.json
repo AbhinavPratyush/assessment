@@ -162,6 +162,9 @@
     "preparingPdf": "Generating PDF & charts...",
     "linkExpiryNote": "For privacy, this signed download link expires automatically.",
     "viewReport": "View / Download Report",
+    "summaryTitle": "On-Screen Report Summary",
+    "englishLabel": "English",
+    "hindiLabel": "हिंदी (Hindi)",
     "disclaimerNote": "Reminder: This report is a guidance and screening-style summary, not a clinical diagnosis."
   },
   "admin": {
