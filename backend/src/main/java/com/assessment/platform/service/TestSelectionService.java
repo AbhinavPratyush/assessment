@@ -74,7 +74,7 @@ public class TestSelectionService {
             String status = completed ? "COMPLETED" : (inProgress != null ? "IN_PROGRESS" : "NOT_STARTED");
             String lockReason = null;
             boolean blockedByDailyLimit = false;
-            if (!completed && inProgress == null && dailyLimitReached) {
+            if (!"TMT".equals(def.getModuleType()) && !completed && inProgress == null && dailyLimitReached) {
                 blockedByDailyLimit = true;
                 lockReason = "DAILY_LIMIT_REACHED";
             } else if (inRetakeCooldown) {
