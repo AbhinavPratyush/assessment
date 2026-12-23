@@ -6,9 +6,8 @@ export const registrationSchema = z
     classLevel: z.coerce.number().int().min(8).max(12),
     stream: z.string().optional(),
     section: z.string().trim().min(1, 'errors.required').max(32),
-    schoolSelection: z.string().min(1, 'errors.required'),
-    otherSchoolName: z.string().optional(),
-    otherSchoolCity: z.string().optional(),
+    schoolName: z.string().trim().min(2, 'errors.required').max(255),
+    schoolCity: z.string().trim().max(120).optional(),
     rollNo: z.string().trim().min(1, 'errors.required').max(64),
     dob: z.string().min(1, 'errors.required'),
     gender: z.string().optional(),
@@ -30,22 +29,6 @@ export const registrationSchema = z
         message: 'errors.streamRequired',
         path: ['stream'],
       });
-    }
-    if (data.schoolSelection === 'OTHER') {
-      if (!data.otherSchoolName || data.otherSchoolName.trim() === '') {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: 'errors.otherSchoolRequired',
-          path: ['otherSchoolName'],
-        });
-      }
-      if (!data.otherSchoolCity || data.otherSchoolCity.trim() === '') {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: 'errors.otherSchoolRequired',
-          path: ['otherSchoolCity'],
-        });
-      }
     }
   });
 
