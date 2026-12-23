@@ -1,6 +1,7 @@
 package com.assessment.platform.report;
 
 import com.assessment.platform.config.AppProperties;
+import com.assessment.platform.config.BrandingProperties;
 import com.assessment.platform.domain.ClassGroup;
 import com.assessment.platform.domain.Result;
 import com.assessment.platform.domain.School;
@@ -86,6 +87,7 @@ class SvgChartAndPdfRendererTest {
             assertThat(new String(pdf, 0, 5, StandardCharsets.US_ASCII)).isEqualTo("%PDF-");
 
             try (PDDocument doc = PDDocument.load(pdf)) {
+                System.out.printf("BRANDED_PDF mode=%s pages=%d bytes=%d%n", mode, doc.getNumberOfPages(), pdf.length);
                 String extracted = new PDFTextStripper().getText(doc);
                 if ("EN".equals(mode) || "BOTH".equals(mode)) {
                     assertThat(extracted).contains("My Personality and Focus Report");
@@ -123,5 +125,21 @@ class SvgChartAndPdfRendererTest {
                 }
             }
         }
+
+        // Graceful fallback when branding files are missing
+        BrandingProperties missingProps = new BrandingProperties();
+        missingProps.setOrgName("Test Org Placeholder");
+        missingProps.setLogo("classpath:branding/non-existent.png");
+        missingProps.setLogoSmall("classpath:branding/non-existent-small.png");
+        missingProps.setWatermark("classpath:branding/non-existent-wm.png");
+        BrandingAssetLoader missingLoader = new BrandingAssetLoader(new org.springframework.core.io.DefaultResourceLoader(), missingProps);
+        BilingualReportHtmlBuilder fallbackBuilder = new BilingualReportHtmlBuilder(
+                contentService, svgGen, new SwotGenerator(), props, missingProps, missingLoader
+        );
+        PdfReportRenderer fallbackRenderer = new PdfReportRenderer(missingLoader);
+        String fallbackXhtml = fallbackBuilder.buildXhtml(student, pResult, tmtResult, "EN");
+        assertThat(fallbackXhtml).contains("Test Org Placeholder").doesNotContain("branding://logo");
+        byte[] fallbackPdf = fallbackRenderer.renderPdf(fallbackXhtml);
+        assertThat(new String(fallbackPdf, 0, 5, StandardCharsets.US_ASCII)).isEqualTo("%PDF-");
     }
 }
