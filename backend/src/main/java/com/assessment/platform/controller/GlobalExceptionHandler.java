@@ -23,7 +23,7 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleApiException(ApiException ex) {
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(ex.getStatus(), ex.getMessage());
         pd.setTitle(ex.getTitle());
-        pd.setType(URI.create("https://assessment.local/errors/" + ex.getCode()));
+        pd.setType(URI.create("urn:assessment:problem:" + ex.getCode()));
         pd.setProperty("code", ex.getCode());
         return pd;
     }
@@ -32,7 +32,7 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleValidation(MethodArgumentNotValidException ex) {
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "One or more request fields failed validation.");
         pd.setTitle("Validation Failed");
-        pd.setType(URI.create("https://assessment.local/errors/validation-failed"));
+        pd.setType(URI.create("urn:assessment:problem:validation-failed"));
         pd.setProperty("code", "VALIDATION_FAILED");
         Map<String, String> fieldErrors = new LinkedHashMap<>();
         for (FieldError error : ex.getBindingResult().getFieldErrors()) {
@@ -47,7 +47,7 @@ public class GlobalExceptionHandler {
         log.error("Unhandled exception type={}", ex.getClass().getSimpleName());
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
         pd.setTitle("Internal Server Error");
-        pd.setType(URI.create("https://assessment.local/errors/internal-error"));
+        pd.setType(URI.create("urn:assessment:problem:internal-error"));
         pd.setProperty("code", "INTERNAL_ERROR");
         return pd;
     }
