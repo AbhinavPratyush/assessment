@@ -52,7 +52,8 @@ public class ReportDispatchService {
             int retries,
             boolean pdfReady,
             String downloadUrl,
-            String tokenExpiresAt
+            String tokenExpiresAt,
+            List<BilingualReportHtmlBuilder.LanguageSummaryDto> summarySections
     ) {}
 
     private final ReportRepository reportRepository;
@@ -253,10 +254,20 @@ public class ReportDispatchService {
                     "You do not have access to this report.");
         }
 
+        Student student = attempt.getStudent();
+        Result personalityResult = resultRepository
+                .findTopByStudentIdAndTestDefinitionCodeOrderByComputedAtDesc(student.getId(), "PTI-DRAFT-2")
+                .orElse(null);
+        Result tmtResult = resultRepository
+                .findTopByStudentIdAndTestDefinitionCodeOrderByComputedAtDesc(student.getId(), "TMT-V1")
+                .orElse(null);
+
         Optional<Report> opt = reportRepository.findByAttemptId(attemptId);
         if (opt.isEmpty()) {
-            return new ReportStatusDto(null, attemptId, attempt.getStudent().getPreferredLanguage(),
-                    "PENDING", 0, false, null, null);
+            String lang = student.getPreferredLanguage();
+            return new ReportStatusDto(null, attemptId, lang,
+                    "PENDING", 0, false, null, null,
+                    htmlBuilder.buildOnScreenSummary(student, personalityResult, tmtResult, lang));
         }
         Report r = opt.get();
         boolean ready = r.getPdfPath() != null && Files.exists(Path.of(r.getPdfPath()));
@@ -273,7 +284,8 @@ public class ReportDispatchService {
                 r.getRetries(),
                 ready,
                 url,
-                r.getTokenExpiresAt() == null ? null : r.getTokenExpiresAt().toString()
+                r.getTokenExpiresAt() == null ? null : r.getTokenExpiresAt().toString(),
+                htmlBuilder.buildOnScreenSummary(student, personalityResult, tmtResult, r.getLanguage())
         );
     }
 
