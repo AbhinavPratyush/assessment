@@ -272,8 +272,8 @@ export function AdminDashboardPage() {
                 className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-sm"
               >
                 <option value="">All Tests</option>
-                <option value="PTI-DRAFT-2">Questionnaire</option>
-                <option value="TMT-V1">TMT</option>
+                <option value="PTI-DRAFT-2">SWOT analysis test</option>
+                <option value="TMT-V1">Psychometric assessment</option>
               </select>
               <select
                 value={statusFilter}
