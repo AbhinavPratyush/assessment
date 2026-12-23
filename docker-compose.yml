@@ -2,12 +2,12 @@ services:
   postgres:
     image: postgres:16-alpine
     container_name: assessment-postgres
+    profiles: ["with-db"]
+    restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-assessment_db}
       POSTGRES_USER: ${POSTGRES_USER:-assessment}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_dev}
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env when using with-db profile}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -16,62 +16,64 @@ services:
       timeout: 5s
       retries: 10
 
-  mailhog:
-    image: mailhog/mailhog:latest
-    container_name: assessment-mailhog
-    ports:
-      - "1025:1025"
-      - "${MAILHOG_UI_PORT:-8025}:8025"
-
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
     container_name: assessment-backend
-    depends_on:
-      postgres:
-        condition: service_healthy
-      mailhog:
-        condition: service_started
+    restart: unless-stopped
     environment:
-      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-assessment_db}
-      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-assessment}
-      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_dev}
-      JWT_SECRET: ${JWT_SECRET:-change_me_at_least_64_hex_chars_for_hmac_sha256_signing_in_dev_only}
-      REPORT_SIGNING_SECRET: ${REPORT_SIGNING_SECRET:-change_me_report_hmac_secret_in_dev_only}
-      MAIL_HOST: ${MAIL_HOST:-mailhog}
-      MAIL_PORT: ${MAIL_PORT:-1025}
-      MAIL_USERNAME: ${MAIL_USERNAME:-}
-      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
-      MAIL_FROM: ${MAIL_FROM:-noreply@assessment.local}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      SERVER_PORT: ${SERVER_PORT:-8080}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:?Set SPRING_DATASOURCE_URL in .env}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?Set SPRING_DATASOURCE_USERNAME in .env}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?Set SPRING_DATASOURCE_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      REPORT_SIGNING_SECRET: ${REPORT_SIGNING_SECRET:?Set REPORT_SIGNING_SECRET in .env}
+      MAIL_HOST: ${MAIL_HOST:?Set MAIL_HOST in .env}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:?Set MAIL_USERNAME in .env}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:?Set MAIL_PASSWORD in .env}
+      MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM in .env}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-true}
+      MAIL_STARTTLS_ENABLE: ${MAIL_STARTTLS_ENABLE:-true}
+      MAIL_STARTTLS_REQUIRED: ${MAIL_STARTTLS_REQUIRED:-true}
       APP_PILOT_MODE: ${APP_PILOT_MODE:-false}
-      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:5173}
-      API_BASE_URL: ${API_BASE_URL:-http://localhost:8080}
-      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      APP_REQUIRE_HTTPS: ${APP_REQUIRE_HTTPS:-true}
+      APP_BASE_URL: ${APP_BASE_URL:?Set APP_BASE_URL in .env}
+      API_BASE_URL: ${API_BASE_URL:?Set API_BASE_URL in .env}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:?Set CORS_ALLOWED_ORIGINS in .env}
+      DATA_RETENTION_DAYS: ${DATA_RETENTION_DAYS:-365}
       SEED_QUESTIONNAIRE_PATH: /app/seed/questionnaire.seed.json
       REPORT_STORAGE_DIR: /app/reports
-      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-admin@assessment.local}
-      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-change_me_admin_dev_only}
-      COUNSELLOR_BOOTSTRAP_EMAIL: ${COUNSELLOR_BOOTSTRAP_EMAIL:-counsellor@assessment.local}
-      COUNSELLOR_BOOTSTRAP_PASSWORD: ${COUNSELLOR_BOOTSTRAP_PASSWORD:-change_me_counsellor_dev_only}
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-}
+      COUNSELLOR_BOOTSTRAP_EMAIL: ${COUNSELLOR_BOOTSTRAP_EMAIL:-}
+      COUNSELLOR_BOOTSTRAP_PASSWORD: ${COUNSELLOR_BOOTSTRAP_PASSWORD:-}
     ports:
-      - "${BACKEND_PORT:-8080}:8080"
+      - "${BACKEND_BIND:-127.0.0.1:8080}:8080"
     volumes:
       - ./questionnaire.seed.json:/app/seed/questionnaire.seed.json:ro
       - report_pdfs:/app/reports
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/v1/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: assessment-frontend
+    restart: unless-stopped
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     ports:
-      - "${FRONTEND_PORT:-5173}:80"
+      - "${FRONTEND_BIND:-0.0.0.0:80}:80"
 
 volumes:
   pgdata:
   report_pdfs:
-
