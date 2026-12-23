@@ -40,7 +40,7 @@ class TestSelectionAndDeletionServiceTest {
     }
 
     @Test
-    void enforcesDailyTestLimitPerSchool() {
+    void doesNotLockTmtWithDailyLimitAfterCompletingFirstTest() {
         School school = new School();
         school.setMaxTestsPerDay(1);
 
@@ -84,8 +84,8 @@ class TestSelectionAndDeletionServiceTest {
         assertThat(tests.get(0).status()).isEqualTo("COMPLETED");
         assertThat(tests.get(0).dailyLimitReached()).isFalse();
         assertThat(tests.get(1).status()).isEqualTo("NOT_STARTED");
-        assertThat(tests.get(1).dailyLimitReached()).isTrue();
-        assertThat(tests.get(1).lockReason()).isEqualTo("DAILY_LIMIT_REACHED");
+        assertThat(tests.get(1).dailyLimitReached()).isFalse();
+        assertThat(tests.get(1).lockReason()).isNull();
     }
 
     @Test
