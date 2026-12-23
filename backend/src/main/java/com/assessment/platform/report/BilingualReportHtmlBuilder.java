@@ -1,6 +1,7 @@
 package com.assessment.platform.report;
 
 import com.assessment.platform.config.AppProperties;
+import com.assessment.platform.config.BrandingProperties;
 import com.assessment.platform.domain.Result;
 import com.assessment.platform.domain.Student;
 import com.assessment.platform.report.SwotGenerator.SwotQuadrant;
@@ -20,13 +21,26 @@ public class BilingualReportHtmlBuilder {
     private final SvgChartGenerator chartGenerator;
     private final SwotGenerator swotGenerator;
     private final AppProperties appProperties;
+    private final BrandingProperties brandingProperties;
+    private final BrandingAssetLoader brandingAssetLoader;
 
     public BilingualReportHtmlBuilder(
             ReportContentService contentService,
             SvgChartGenerator chartGenerator,
             AppProperties appProperties
     ) {
-        this(contentService, chartGenerator, new SwotGenerator(), appProperties);
+        this(contentService, chartGenerator, new SwotGenerator(), appProperties,
+                new BrandingProperties(), new BrandingAssetLoader());
+    }
+
+    public BilingualReportHtmlBuilder(
+            ReportContentService contentService,
+            SvgChartGenerator chartGenerator,
+            SwotGenerator swotGenerator,
+            AppProperties appProperties
+    ) {
+        this(contentService, chartGenerator, swotGenerator, appProperties,
+                new BrandingProperties(), new BrandingAssetLoader());
     }
 
     @Autowired
@@ -34,12 +48,16 @@ public class BilingualReportHtmlBuilder {
             ReportContentService contentService,
             SvgChartGenerator chartGenerator,
             SwotGenerator swotGenerator,
-            AppProperties appProperties
+            AppProperties appProperties,
+            BrandingProperties brandingProperties,
+            BrandingAssetLoader brandingAssetLoader
     ) {
         this.contentService = contentService;
         this.chartGenerator = chartGenerator;
         this.swotGenerator = swotGenerator;
         this.appProperties = appProperties;
+        this.brandingProperties = brandingProperties;
+        this.brandingAssetLoader = brandingAssetLoader;
     }
 
     public String buildXhtml(Student student, Result personalityResult, Result tmtResult, String reportLanguage) {
@@ -57,7 +75,7 @@ public class BilingualReportHtmlBuilder {
         html.append("""
             @page { size: A4; margin: 14mm 15mm; }
             body { margin:0; color:#1f2937; font-family:'Noto Sans Devanagari','Noto Sans',sans-serif; font-size:13px; line-height:1.55; }
-            .page { background:#ffffff; }
+            .page { background:transparent; }
             .page-hi { page-break-before: always; }
             h1 { font-size:24px; margin:4px 0; color:#4f46e5; }
             h2 { font-size:17px; margin:20px 0 8px; color:#4f46e5; border-bottom:2px solid #eef2ff; padding-bottom:4px; }
@@ -138,7 +156,9 @@ public class BilingualReportHtmlBuilder {
         String langDisplay = meta.path("langNames").path(reportLangMode).asText(reportLangMode);
 
         html.append("<div class=\"cover\">\n");
-        html.append("<div class=\"muted\">").append(esc(c.path("logoPlaceholder").asText())).append("</div>\n");
+        if (brandingAssetLoader.loadLogo().isPresent()) {
+            html.append("<div style=\"margin-bottom:8px;\"><img src=\"branding://logo\" alt=\"Organisation logo\" style=\"height:120px;width:auto;\" /></div>\n");
+        }
         html.append("<h1>").append(esc(c.path("title").asText())).append("</h1>\n");
         html.append("<div class=\"big\">").append(esc(student.getFullName())).append("</div>\n");
         html.append("<table class=\"meta-table\">\n");
@@ -322,8 +342,14 @@ public class BilingualReportHtmlBuilder {
                 .append(esc(disc.path("body").asText())).append("</div>\n");
 
         String footerRight = c.path("footerStandardNote").asText();
-        html.append("<div class=\"footer\"><table><tr><td>").append(esc(c.path("footerOrgPlaceholder").asText()))
-                .append("</td><td style=\"text-align:right\">").append(esc(footerRight)).append("</td></tr></table></div>\n");
+        String orgName = brandingProperties.getOrgName();
+        String footerLogoHtml = brandingAssetLoader.loadLogoSmall().isPresent()
+                ? "<img src=\"branding://logo-small\" alt=\"Organisation logo\" style=\"height:18px;width:auto;vertical-align:middle;margin-right:6px;\" />"
+                : "";
+        html.append("<div class=\"footer\"><table><tr><td>")
+                .append(footerLogoHtml)
+                .append("<span style=\"vertical-align:middle;\">").append(esc(orgName)).append("</span>")
+                .append("</td><td style=\"text-align:right;vertical-align:middle;\">").append(esc(footerRight)).append("</td></tr></table></div>\n");
         html.append("</div>\n");
     }
 
