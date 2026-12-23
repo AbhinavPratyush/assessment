@@ -5,7 +5,8 @@ const baseValid = {
   fullName: 'Aarav Kumar',
   classLevel: 9,
   section: 'B',
-  schoolSelection: '1',
+  schoolName: 'Sunrise Public School',
+  schoolCity: 'Patna',
   rollNo: '23',
   dob: '2011-05-10',
   gender: 'MALE',
@@ -35,20 +36,18 @@ describe('registrationSchema', () => {
     expect(valid.success).toBe(true);
   });
 
-  it('requires otherSchoolName and otherSchoolCity when OTHER is selected', () => {
+  it('requires typed schoolName of at least 2 characters and allows optional city', () => {
     const missing = registrationSchema.safeParse({
       ...baseValid,
-      schoolSelection: 'OTHER',
-      otherSchoolName: '',
-      otherSchoolCity: '',
+      schoolName: '',
+      schoolCity: '',
     });
     expect(missing.success).toBe(false);
 
     const valid = registrationSchema.safeParse({
       ...baseValid,
-      schoolSelection: 'OTHER',
-      otherSchoolName: 'Sunrise High School',
-      otherSchoolCity: 'Patna',
+      schoolName: 'Sunrise High School',
+      schoolCity: '',
     });
     expect(valid.success).toBe(true);
   });
