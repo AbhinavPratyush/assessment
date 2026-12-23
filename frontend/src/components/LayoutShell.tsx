@@ -13,12 +13,7 @@ export function LayoutShell({ children }: { children: React.ReactNode }) {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link to="/" className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-brand">{t('app.title')}</span>
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
-                {t('app.pilotBadge')}
-              </span>
-            </div>
+            <span className="text-lg font-bold text-brand">{t('app.title')}</span>
             <span className="text-xs text-slate-500">{t('app.subtitle')}</span>
           </Link>
           <div className="flex items-center gap-3">
