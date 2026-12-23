@@ -129,10 +129,6 @@ public class BilingualReportHtmlBuilder {
         String pageCls = pageBreakBefore ? "page page-hi" : "page";
         html.append("<div class=\"").append(pageCls).append("\" lang=\"").append(lang).append("\">\n");
 
-        if (appProperties.isPilotMode()) {
-            html.append("<div class=\"sample\">").append(esc(c.path("pilotBanner").asText())).append("</div>\n");
-        }
-
         JsonNode meta = c.path("meta");
         List<String> testsTaken = new ArrayList<>();
         if (personalityResult != null) testsTaken.add(meta.path("testPersonalityName").asText());
@@ -325,7 +321,7 @@ public class BilingualReportHtmlBuilder {
         html.append("<div class=\"warn\"><b>").append(esc(disc.path("title").asText())).append("</b> ")
                 .append(esc(disc.path("body").asText())).append("</div>\n");
 
-        String footerRight = appProperties.isPilotMode() ? c.path("footerPilotNote").asText() : c.path("footerStandardNote").asText();
+        String footerRight = c.path("footerStandardNote").asText();
         html.append("<div class=\"footer\"><table><tr><td>").append(esc(c.path("footerOrgPlaceholder").asText()))
                 .append("</td><td style=\"text-align:right\">").append(esc(footerRight)).append("</td></tr></table></div>\n");
         html.append("</div>\n");
