@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LayoutShell } from '../components/LayoutShell';
@@ -9,23 +8,10 @@ import { StepProgress } from '../components/StepProgress';
 import { apiFetch, ApiError } from '../lib/api';
 import { RegistrationFormValues, registrationSchema } from '../lib/validation';
 
-interface SchoolItem {
-  id: number;
-  name: string;
-  code: string;
-  city: string;
-  board: string;
-}
-
 export function RegisterPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [serverError, setServerError] = useState<string | null>(null);
-
-  const { data: schools = [] } = useQuery({
-    queryKey: ['schools'],
-    queryFn: () => apiFetch<SchoolItem[]>('/schools'),
-  });
 
   const {
     register,
@@ -44,7 +30,6 @@ export function RegisterPage() {
   });
 
   const classLevel = Number(watch('classLevel'));
-  const schoolSelection = watch('schoolSelection');
 
   const onSubmit = async (values: RegistrationFormValues) => {
     setServerError(null);
@@ -53,9 +38,9 @@ export function RegisterPage() {
       classLevel: values.classLevel,
       stream: values.classLevel >= 11 ? values.stream : null,
       section: values.section,
-      schoolId: values.schoolSelection === 'OTHER' ? null : Number(values.schoolSelection),
-      otherSchoolName: values.schoolSelection === 'OTHER' ? values.otherSchoolName : null,
-      otherSchoolCity: values.schoolSelection === 'OTHER' ? values.otherSchoolCity : null,
+      schoolId: null,
+      otherSchoolName: values.schoolName.trim(),
+      otherSchoolCity: values.schoolCity ? values.schoolCity.trim() : '',
       rollNo: values.rollNo,
       dob: values.dob,
       gender: values.gender,
@@ -158,57 +143,35 @@ export function RegisterPage() {
               </div>
             )}
 
-            <div className="sm:col-span-2">
+            <div>
               <label className="block text-sm font-medium text-slate-700">
-                {t('register.school')} *
-                <select
-                  {...register('schoolSelection')}
-                  className="mt-1.5 w-full min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-base focus:border-brand focus:outline-none focus:ring-2 focus:ring-indigo-200"
-                >
-                  <option value="">{t('register.selectSchool')}</option>
-                  {schools.map((s) => (
-                    <option key={s.id} value={String(s.id)}>
-                      {s.name} ({s.city})
-                    </option>
-                  ))}
-                  <option value="OTHER">{t('register.otherSchoolOption')}</option>
-                </select>
+                {t('register.otherSchoolName')} *
+                <input
+                  type="text"
+                  placeholder={t('register.schoolPlaceholder')}
+                  {...register('schoolName')}
+                  className="mt-1.5 w-full min-h-[44px] rounded-lg border border-slate-300 px-3 text-base focus:border-brand focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                />
               </label>
-              {errors.schoolSelection && (
-                <p className="mt-1 text-xs text-red-600">{errMsg(errors.schoolSelection.message)}</p>
+              {errors.schoolName && (
+                <p className="mt-1 text-xs text-red-600">{errMsg(errors.schoolName.message)}</p>
               )}
             </div>
 
-            {schoolSelection === 'OTHER' && (
-              <>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700">
-                    {t('register.otherSchoolName')} *
-                    <input
-                      type="text"
-                      {...register('otherSchoolName')}
-                      className="mt-1.5 w-full min-h-[44px] rounded-lg border border-slate-300 px-3 text-base focus:border-brand focus:outline-none focus:ring-2 focus:ring-indigo-200"
-                    />
-                  </label>
-                  {errors.otherSchoolName && (
-                    <p className="mt-1 text-xs text-red-600">{errMsg(errors.otherSchoolName.message)}</p>
-                  )}
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-slate-700">
-                    {t('register.otherSchoolCity')} *
-                    <input
-                      type="text"
-                      {...register('otherSchoolCity')}
-                      className="mt-1.5 w-full min-h-[44px] rounded-lg border border-slate-300 px-3 text-base focus:border-brand focus:outline-none focus:ring-2 focus:ring-indigo-200"
-                    />
-                  </label>
-                  {errors.otherSchoolCity && (
-                    <p className="mt-1 text-xs text-red-600">{errMsg(errors.otherSchoolCity.message)}</p>
-                  )}
-                </div>
-              </>
-            )}
+            <div>
+              <label className="block text-sm font-medium text-slate-700">
+                {t('register.otherSchoolCity')}
+                <input
+                  type="text"
+                  placeholder={t('register.schoolCityPlaceholder')}
+                  {...register('schoolCity')}
+                  className="mt-1.5 w-full min-h-[44px] rounded-lg border border-slate-300 px-3 text-base focus:border-brand focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                />
+              </label>
+              {errors.schoolCity && (
+                <p className="mt-1 text-xs text-red-600">{errMsg(errors.schoolCity.message)}</p>
+              )}
+            </div>
 
             <div>
               <label className="block text-sm font-medium text-slate-700">
