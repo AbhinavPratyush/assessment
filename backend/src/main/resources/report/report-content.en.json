@@ -166,8 +166,251 @@
       "studyHabits": ["Follow a steady daily timetable with clear chapter targets.", "Use summary tables, solved examples, and regular mock tests.", "Keep all subject folders neatly indexed."]
     }
   },
+  "swot": {
+    "status": "DRAFT - SWOT wording for psychologist review",
+    "heading": "3. Your SWOT snapshot",
+    "intro": "A quick summary of where you shine, where you can grow, what is open to you, and what to watch out for. It is based on your answers and can change as you grow.",
+    "draftNotice": "DRAFT wording for psychologist review",
+    "quadrants": {
+      "strengths": { "title": "Strengths", "subtitle": "What you do well" },
+      "weaknesses": { "title": "Weaknesses", "subtitle": "Areas to grow" },
+      "opportunities": { "title": "Opportunities", "subtitle": "What is open to you" },
+      "threats": { "title": "Threats", "subtitle": "Things to watch out for" }
+    },
+    "tmtCompletedBullet": "Completed both Trail Making parts with steady effort.",
+    "balancedScales": {
+      "EI": "Comfortable working both in lively groups and in quiet solo study.",
+      "SN": "Balances practical facts with fresh imaginative ideas when solving problems.",
+      "TF": "Weighs both logical fairness and people's feelings in decisions.",
+      "JP": "Adapts comfortably between planned schedules and flexible changes."
+    },
+    "poles": {
+      "E": {
+        "strengths": [
+          "Comfortable talking things through with people.",
+          "Brings energy and warmth into class group discussions.",
+          "Builds friendships quickly and helps teams start moving."
+        ],
+        "growth": [
+          "May leave long solo tasks late, which can add stress.",
+          "Can practice listening quietly before jumping in to speak.",
+          "May benefit from scheduling calm, distraction-free revision time."
+        ],
+        "opportunities": [
+          "Use study groups to turn ideas into finished work.",
+          "Join school clubs, debates or team activities that build confidence."
+        ],
+        "threats": [
+          "Getting pulled into extra social chats during focused study hours.",
+          "Taking on too many group activities and spreading time thin."
+        ]
+      },
+      "I": {
+        "strengths": [
+          "Focuses deeply during quiet independent study sessions.",
+          "Thinks carefully before sharing answers or ideas.",
+          "Notices thoughtful details when reading and writing alone."
+        ],
+        "growth": [
+          "May hesitate to speak up in class even when prepared.",
+          "Can share questions earlier with teachers instead of waiting.",
+          "May need gentle reminders to take breaks during long solo study."
+        ],
+        "opportunities": [
+          "Build strong depth through quiet reading, writing and independent projects.",
+          "Share your thoughtful notes with one trusted study partner."
+        ],
+        "threats": [
+          "Staying quiet when you need help clarifying a difficult chapter.",
+          "Avoiding group discussions where your ideas would add value."
+        ]
+      },
+      "S": {
+        "strengths": [
+          "Remembers real examples, steps and facts clearly.",
+          "Handles hands-on practical exercises with steady care.",
+          "Checks instructions accurately before starting an assignment."
+        ],
+        "growth": [
+          "May prefer familiar steps and pause when questions look open-ended.",
+          "Can try connecting chapters into a bigger overall picture.",
+          "May need extra patience with abstract or \"what if\" topics."
+        ],
+        "opportunities": [
+          "Turn practical labs, worked examples and checklists into high accuracy.",
+          "Explore skill-based projects where steady craft creates real results."
+        ],
+        "threats": [
+          "Relying only on memorised steps when exam questions twist the format.",
+          "Getting stuck on one detail and losing track of exam time."
+        ]
+      },
+      "N": {
+        "strengths": [
+          "Comes up with fresh ideas and enjoys exploring \"what if\".",
+          "Spots links across different subjects quickly.",
+          "Enjoys creative problem-solving and imagining new possibilities."
+        ],
+        "growth": [
+          "May start many ideas and find it harder to finish them.",
+          "Can practise checking small steps, formulas and dates carefully.",
+          "May gloss over routine revision unless broken into short targets."
+        ],
+        "opportunities": [
+          "Try small creative projects like a blog, model or school showcase.",
+          "Connect concepts across chapters using quick visual mind maps."
+        ],
+        "threats": [
+          "Skipping routine practice questions because the main idea feels familiar.",
+          "Jumping between too many new ideas before finishing current tasks."
+        ]
+      },
+      "T": {
+        "strengths": [
+          "Analyses problems calmly using clear logic and fairness.",
+          "Asks sharp \"why\" and \"how\" questions to understand topics.",
+          "Stays objective when sorting out steps in a tough task."
+        ],
+        "growth": [
+          "May sometimes sound too blunt when giving classmates feedback.",
+          "Can pause to hear others' feelings during team decisions.",
+          "May over-analyse a simple choice instead of testing an option."
+        ],
+        "opportunities": [
+          "Build analytical depth through puzzles, coding, debates or case studies.",
+          "Pair logical planning with encouraging teamwork in group projects."
+        ],
+        "threats": [
+          "Sounding overly critical when teammates feel stressed about deadlines.",
+          "Ignoring personal tiredness while pushing hard to solve a problem."
+        ]
+      },
+      "F": {
+        "strengths": [
+          "Understands how others feel and helps them feel at ease.",
+          "Works smoothly in supportive teams and resolves tension kindly.",
+          "Learns deeply when topics connect to people and real values."
+        ],
+        "growth": [
+          "May find it uncomfortable to give direct feedback.",
+          "Can practice saying no kindly when your timetable is already full.",
+          "May take harsh comments to heart instead of keeping perspective."
+        ],
+        "opportunities": [
+          "Explore activities centred on people, communication, teaching or care.",
+          "Connect study topics to real human stories you genuinely care about."
+        ],
+        "threats": [
+          "Putting everyone else's requests ahead of your own study schedule.",
+          "Letting worry about upsetting peers hold back your honest choice."
+        ]
+      },
+      "J": {
+        "strengths": [
+          "Plans tasks ahead and finishes work reliably on time.",
+          "Keeps notes, checklists and study schedules neatly organised.",
+          "Stays calm before exams through steady daily preparation."
+        ],
+        "growth": [
+          "May feel uneasy when plans or timetables change unexpectedly.",
+          "Can leave room for creative trial and error without stress.",
+          "May push hard without scheduling guilt-free rest breaks."
+        ],
+        "opportunities": [
+          "Use structured weekly milestones to tackle ambitious long-term goals.",
+          "Help group projects stay on schedule with simple, clear checklists."
+        ],
+        "threats": [
+          "Feeling overly stressed when an unexpected event disrupts your timetable.",
+          "Sticking to a rigid plan even when a fresh method works better."
+        ]
+      },
+      "P": {
+        "strengths": [
+          "Adapts quickly when plans change.",
+          "Stays curious and open to new information before deciding.",
+          "Thinks flexibly to handle unexpected questions or shifts."
+        ],
+        "growth": [
+          "May keep options open too long instead of picking one focus.",
+          "Can set simple daily deadlines to turn flexibility into finished work.",
+          "May delay starting long projects until urgency kicks in."
+        ],
+        "opportunities": [
+          "Use short 25-minute varied study blocks to keep curiosity high.",
+          "Explore hands-on roles that reward quick thinking and adaptability."
+        ],
+        "threats": [
+          "Keeping too many choices open until deadlines feel rushed.",
+          "Switching tasks often before wrapping up what you started."
+        ]
+      }
+    },
+    "opportunitiesByClassGroup": {
+      "STREAM_CHOICE": [
+        "Compare humanities, commerce, science and vocational streams before selecting Class 11 subjects.",
+        "Talk to 2-3 adults working in fields you enjoy before Class 10 ends.",
+        "Test interests early through school clubs, short projects or competitions."
+      ],
+      "STREAM_CHOSEN": {
+        "SCIENCE_PCM": [
+          "Explore engineering, computing, architecture, data science and pure science degrees.",
+          "Build a formula and error-log notebook for daily timed numerical practice.",
+          "Prepare early for entrance and board exams using weekly mock tests."
+        ],
+        "SCIENCE_PCB": [
+          "Explore medicine, allied health, biotechnology, psychology and life science degrees.",
+          "Turn complex biology terms into diagrams and weekly spaced-repetition flashcards.",
+          "Balance board exam theory with regular timed MCQ practice sets."
+        ],
+        "COMMERCE": [
+          "Explore commerce, finance, economics, business management, law and analytics degrees.",
+          "Link classroom economics and accounting concepts to real business news weekly.",
+          "Practise timed quantitative and case-study papers cleanly before board exams."
+        ],
+        "HUMANITIES": [
+          "Explore psychology, law, journalism, public policy, design and language degrees.",
+          "Build a writing, research or design portfolio around your favourite subjects.",
+          "Practise structured timed essays with clear headings and real-world examples."
+        ],
+        "VOCATIONAL": [
+          "Explore applied design, IT skills, digital media, hospitality and technical diplomas.",
+          "Document completed hands-on projects in a neat career showcase portfolio.",
+          "Pair practical workshops with steady communication and exam-readiness habits."
+        ],
+        "GENERAL": [
+          "Map your chosen stream subjects to degree options and emerging careers early.",
+          "Build a weekly revision routine pairing core concepts with past papers.",
+          "Discuss stream-specific entrance timelines with your school counsellor."
+        ]
+      }
+    },
+    "generalThreats": [
+      "Choosing a stream only because friends chose it.",
+      "Leaving work to the last minute before exams.",
+      "Taking on too many activities and spreading your time thin.",
+      "Phone notifications breaking your focus while studying."
+    ],
+    "fallback": {
+      "strengths": [
+        "Shows willingness to reflect on personal learning habits.",
+        "Takes initiative in exploring strengths and study preferences.",
+        "Stays open to guidance for school and future planning."
+      ],
+      "growth": [
+        "Can use short daily study blocks to build steady momentum.",
+        "May benefit from tracking weekly priorities in one simple planner.",
+        "Can check in with a teacher or counsellor on difficult topics."
+      ],
+      "opportunities": [
+        "Complete all assessment parts to unlock deeper personalised insights.",
+        "Try small weekly habits that make daily revision feel lighter.",
+        "Discuss subject interests openly with parents and school counsellors."
+      ]
+    }
+  },
   "section3": {
-    "streamChoiceHeading": "3. Thinking about your subject stream (Class {{classLevel}})",
+    "streamChoiceHeading": "4. Thinking about your subject stream (Class {{classLevel}})",
     "streamChoiceNote": "These are ideas to explore, not instructions. Your interests, school marks, your family's discussions and a counsellor's advice matter more than any single test.",
     "directionHeader": "Direction to explore",
     "fitHeader": "Why it might fit your preferences",
@@ -183,7 +426,7 @@
       "Try small projects: a club activity, a science model, a blog, or a simple business idea.",
       "Revisit this report with your parents and your school counsellor before Class 11."
     ],
-    "streamChosenHeading": "3. Pathways and study habits for your stream ({{stream}})",
+    "streamChosenHeading": "4. Pathways and study habits for your stream ({{stream}})",
     "streamChosenNote": "You have already chosen your Class {{classLevel}} stream. Use these suggestions to match your learning preferences to degrees, careers, and exam preparation.",
     "streamChosenByStream": {
       "SCIENCE_PCM": {
@@ -209,7 +452,7 @@
     }
   },
   "section4": {
-    "heading": "4. Trail Making Activity: focus and switching",
+    "heading": "5. Trail Making Activity: focus and switching",
     "intro": "This short on-screen activity looks at how quickly you can follow a sequence (Part A) and switch between numbers and letters (Part B).",
     "pendingNote": "You have not completed the Trail Making Activity yet.",
     "colMetric": "",
