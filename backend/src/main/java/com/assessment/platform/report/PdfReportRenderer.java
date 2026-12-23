@@ -48,7 +48,8 @@ public class PdfReportRenderer {
                     case "branding://logo-small" -> logoSmallBytes.orElse(null);
                     default -> null;
                 };
-                if (bytes == null) return null;
+                if (bytes == null)
+                    return null;
                 return new FSStream() {
                     @Override
                     public InputStream getStream() {
@@ -84,7 +85,7 @@ public class PdfReportRenderer {
 
     private byte[] applyWatermarkBehindPages(byte[] pdfBytes, byte[] watermarkPng) throws IOException {
         try (PDDocument doc = PDDocument.load(pdfBytes);
-             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             PDImageXObject watermarkImg = PDImageXObject.createFromByteArray(doc, watermarkPng, "org-logo-watermark");
             float aspect = (float) watermarkImg.getHeight() / Math.max(1f, (float) watermarkImg.getWidth());
 
@@ -96,8 +97,7 @@ public class PdfReportRenderer {
                 float x = (pageW - targetW) / 2f;
                 float y = (pageH - targetH) / 2f;
                 try (PDPageContentStream cs = new PDPageContentStream(
-                        doc, page, PDPageContentStream.AppendMode.PREPEND, true, true
-                )) {
+                        doc, page, PDPageContentStream.AppendMode.PREPEND, true, true)) {
                     cs.drawImage(watermarkImg, x, y, targetW, targetH);
                 }
             }
@@ -106,11 +106,13 @@ public class PdfReportRenderer {
         }
     }
 
-    private void registerFont(PdfRendererBuilder builder, String classpath, String family, int weight) throws IOException {
+    private void registerFont(PdfRendererBuilder builder, String classpath, String family, int weight)
+            throws IOException {
         byte[] bytes;
         try (InputStream is = new ClassPathResource(classpath).getInputStream()) {
             bytes = is.readAllBytes();
         }
-        builder.useFont(() -> new ByteArrayInputStream(bytes), family, weight, PdfRendererBuilder.FontStyle.NORMAL, true);
+        builder.useFont(() -> new ByteArrayInputStream(bytes), family, weight, PdfRendererBuilder.FontStyle.NORMAL,
+                true);
     }
 }
