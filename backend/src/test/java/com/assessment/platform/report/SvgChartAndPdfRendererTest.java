@@ -92,6 +92,8 @@ class SvgChartAndPdfRendererTest {
                     assertThat(extracted).contains("3. Your SWOT snapshot");
                     assertThat(extracted).contains("4. Thinking about your subject stream");
                     assertThat(extracted).contains("5. Trail Making Activity");
+                    assertThat(extracted).doesNotContain("PILOT VERSION");
+                    assertThat(extracted).doesNotContain("Pilot version");
                     int idx2 = extracted.indexOf("2. What this may mean for you");
                     int idx3 = extracted.indexOf("3. Your SWOT snapshot");
                     int idx4 = extracted.indexOf("4. Thinking about your subject stream");
