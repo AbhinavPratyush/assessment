@@ -138,7 +138,9 @@ export function TestSelectionPage() {
         ) : (
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {tests.map((test) => {
-              const title = isHi ? test.nameHi : test.nameEn;
+              const title = t(`tests.customNames.${test.code}`, {
+                defaultValue: isHi ? test.nameHi : test.nameEn,
+              });
               const desc = isHi ? test.descriptionHi : test.descriptionEn;
               const badgeColor =
                 test.status === 'COMPLETED'
