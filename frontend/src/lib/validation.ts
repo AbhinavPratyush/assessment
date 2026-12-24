@@ -9,7 +9,14 @@ export const registrationSchema = z
     schoolName: z.string().trim().min(2, 'errors.required').max(255),
     schoolCity: z.string().trim().max(120).optional(),
     rollNo: z.string().trim().min(1, 'errors.required').max(64),
-    dob: z.string().min(1, 'errors.required'),
+    dob: z
+      .string()
+      .min(1, 'errors.required')
+      .refine((v) => {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+        const today = new Date().toISOString().slice(0, 10);
+        return v < today;
+      }, 'errors.invalidDob'),
     gender: z.string().optional(),
     board: z.enum(['CBSE', 'BSEB', 'ICSE', 'OTHER']),
     preferredLanguage: z.enum(['EN', 'HI', 'BOTH']),
