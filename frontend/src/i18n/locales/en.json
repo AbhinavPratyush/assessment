@@ -205,6 +205,7 @@
     "streamRequired": "Please select your stream for Classes 11–12.",
     "otherSchoolRequired": "Please enter your school name and city.",
     "invalidEmail": "Please enter a valid email address.",
+    "invalidDob": "Please enter a valid date of birth in the past.",
     "invalidPhone": "Please enter a valid 8–20 digit phone number.",
     "consentRequired": "Parental or guardian consent is required to continue.",
     "invalidOtp": "Please enter the 6-digit numeric OTP."
