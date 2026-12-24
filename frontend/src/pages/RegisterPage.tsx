@@ -190,6 +190,7 @@ export function RegisterPage() {
                 {t('register.dob')} *
                 <input
                   type="date"
+                  max={new Date(Date.now() - 86_400_000).toISOString().slice(0, 10)}
                   {...register('dob')}
                   className="mt-1.5 w-full min-h-[44px] rounded-lg border border-slate-300 px-3 text-base focus:border-brand focus:outline-none focus:ring-2 focus:ring-indigo-200"
                 />
