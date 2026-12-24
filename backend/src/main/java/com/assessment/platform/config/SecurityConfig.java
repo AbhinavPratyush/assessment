@@ -53,7 +53,7 @@ public class SecurityConfig {
                         })
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/error").permitAll()
+                        .requestMatchers("/", "/error").permitAll()
                         .requestMatchers("/api/v1/health", "/actuator/health").permitAll()
                         .requestMatchers("/api/v1/config/public").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
