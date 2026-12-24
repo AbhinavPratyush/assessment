@@ -62,6 +62,11 @@ public class QuestionnaireSeedImporter implements ApplicationRunner {
                     .orElseThrow(() -> new IllegalStateException("Missing test_definition row for code=" + code));
 
             JsonNode items = root.path("items");
+            if (def.getQuestionCount() >= items.size()
+                    && questionRepository.countByTestDefinitionId(def.getId()) >= items.size()) {
+                log.info("Questionnaire seed already present ({} items) for code={}; skipping re-import", items.size(), code);
+                return items.size();
+            }
             int count = 0;
             for (JsonNode item : items) {
                 int itemId = item.path("id").asInt();
