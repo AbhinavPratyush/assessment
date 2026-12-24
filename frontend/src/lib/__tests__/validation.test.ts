@@ -59,5 +59,11 @@ describe('registrationSchema', () => {
     const noParentEmail = registrationSchema.safeParse({ ...baseValid, parentEmail: '' });
     expect(noParentEmail.success).toBe(false);
   });
+
+  it('rejects today or future date of birth', () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const futureRes = registrationSchema.safeParse({ ...baseValid, dob: today });
+    expect(futureRes.success).toBe(false);
+  });
 });
 
