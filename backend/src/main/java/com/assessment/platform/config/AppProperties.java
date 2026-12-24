@@ -11,6 +11,8 @@ public class AppProperties {
     private String baseUrl = "";
     private String apiBaseUrl = "";
     private String mailFrom = "";
+    private String brevoApiKey = "";
+    private String brevoApiUrl = "https://api.brevo.com/v3/smtp/email";
     private List<String> corsAllowedOrigins = List.of();
     private int dataRetentionDays = 365;
     private String consentTextVersion = "DPDP-2026-v1";
@@ -69,6 +71,10 @@ public class AppProperties {
     public void setApiBaseUrl(String apiBaseUrl) { this.apiBaseUrl = apiBaseUrl; }
     public String getMailFrom() { return mailFrom; }
     public void setMailFrom(String mailFrom) { this.mailFrom = mailFrom; }
+    public String getBrevoApiKey() { return brevoApiKey; }
+    public void setBrevoApiKey(String brevoApiKey) { this.brevoApiKey = brevoApiKey; }
+    public String getBrevoApiUrl() { return brevoApiUrl; }
+    public void setBrevoApiUrl(String brevoApiUrl) { this.brevoApiUrl = brevoApiUrl; }
     public List<String> getCorsAllowedOrigins() { return corsAllowedOrigins; }
     public void setCorsAllowedOrigins(List<String> corsAllowedOrigins) { this.corsAllowedOrigins = corsAllowedOrigins; }
     public int getDataRetentionDays() { return dataRetentionDays; }
