@@ -22,11 +22,26 @@ export class ApiError extends Error {
 
 const ACCESS_KEY = 'assessment_access_token';
 const REFRESH_KEY = 'assessment_refresh_token';
-const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+const RENDER_STATIC_HOST = 'frontend-assessment-site.onrender.com';
+const RENDER_BACKEND_URL = 'https://backend-assessment-wa52.onrender.com';
+
+export function resolveApiBase(
+  envBase = import.meta.env.VITE_API_BASE_URL,
+  hostname = typeof window !== 'undefined' ? window.location?.hostname : undefined
+): string {
+  const configured = (envBase ?? '').trim().replace(/\/+$/, '');
+  if (configured) {
+    return configured;
+  }
+  if (hostname === RENDER_STATIC_HOST) {
+    return RENDER_BACKEND_URL;
+  }
+  return '';
+}
 
 export function apiUrl(path: string): string {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  return `${API_BASE}/api/v1${normalizedPath}`;
+  return `${resolveApiBase()}/api/v1${normalizedPath}`;
 }
 
 export function getAccessToken(): string | null {
