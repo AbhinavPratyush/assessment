@@ -22,6 +22,12 @@ export class ApiError extends Error {
 
 const ACCESS_KEY = 'assessment_access_token';
 const REFRESH_KEY = 'assessment_refresh_token';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+
+export function apiUrl(path: string): string {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return `${API_BASE}/api/v1${normalizedPath}`;
+}
 
 export function getAccessToken(): string | null {
   return localStorage.getItem(ACCESS_KEY);
@@ -53,7 +59,7 @@ async function parseError(res: Response): Promise<ApiError> {
 async function tryRefreshToken(): Promise<string | null> {
   const refresh = getRefreshToken();
   if (!refresh) return null;
-  const res = await fetch('/api/v1/auth/refresh', {
+  const res = await fetch(apiUrl('/auth/refresh'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ refreshToken: refresh }),
@@ -77,12 +83,12 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}, auth = f
     if (token) headers.set('Authorization', `Bearer ${token}`);
   }
 
-  let res = await fetch(`/api/v1${path}`, { ...init, headers });
+  let res = await fetch(apiUrl(path), { ...init, headers });
   if (auth && res.status === 401) {
     const refreshed = await tryRefreshToken();
     if (refreshed) {
       headers.set('Authorization', `Bearer ${refreshed}`);
-      res = await fetch(`/api/v1${path}`, { ...init, headers });
+      res = await fetch(apiUrl(path), { ...init, headers });
     }
   }
 
