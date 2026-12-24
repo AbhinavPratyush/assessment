@@ -4,6 +4,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Download, LogOut, RefreshCw, Upload } from 'lucide-react';
 import { LayoutShell } from '../components/LayoutShell';
+import { apiUrl } from '../lib/api';
 import { ADMIN_TOKEN_KEY, ADMIN_USER_KEY, AdminUserInfo } from './AdminLoginPage';
 
 interface CohortRow {
@@ -55,14 +56,14 @@ async function adminFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (init.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  const res = await fetch(`/api/v1${path}`, { ...init, headers });
+  const res = await fetch(apiUrl(path), { ...init, headers });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return (await res.json()) as T;
 }
 
 async function downloadAdminFile(path: string, filename: string) {
   const token = localStorage.getItem(ADMIN_TOKEN_KEY);
-  const res = await fetch(`/api/v1${path}`, {
+  const res = await fetch(apiUrl(path), {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
   if (!res.ok) throw new Error(`Download failed (${res.status})`);
@@ -103,7 +104,7 @@ export function AdminDashboardPage() {
   const { data: schools = [] } = useQuery({
     queryKey: ['schools'],
     queryFn: async () => {
-      const res = await fetch('/api/v1/schools');
+      const res = await fetch(apiUrl('/schools'));
       return (await res.json()) as SchoolItem[];
     },
   });
