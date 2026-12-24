@@ -65,7 +65,10 @@ export function clearSessionTokens(): void {
 async function parseError(res: Response): Promise<ApiError> {
   try {
     const data = (await res.json()) as ProblemDetail;
-    return new ApiError(res.status, data.detail || data.title || 'Request failed', data.code, data.errors);
+    const baseMsg = data.detail || data.title || 'Request failed';
+    const fieldMsgs = data.errors ? Object.values(data.errors).filter(Boolean) : [];
+    const message = fieldMsgs.length > 0 ? `${baseMsg} (${fieldMsgs.join('; ')})` : baseMsg;
+    return new ApiError(res.status, message, data.code, data.errors);
   } catch {
     return new ApiError(res.status, res.statusText || 'Request failed');
   }
