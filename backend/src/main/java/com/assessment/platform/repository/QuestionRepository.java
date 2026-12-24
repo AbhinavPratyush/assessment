@@ -19,5 +19,7 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
     List<Question> findActiveWithOptionsByTestDefinitionId(@Param("testDefId") Long testDefId);
 
     List<Question> findByTestDefinitionIdOrderByExternalItemIdAsc(Long testDefinitionId);
+
+    long countByTestDefinitionId(Long testDefinitionId);
 }
 
